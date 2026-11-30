@@ -865,7 +865,9 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
 @media (prefers-reduced-motion:reduce){.seg-track{scroll-behavior:auto}.seg-card,.seg-card::after,.seg-mark{transition:none}}
 @media (max-width:720px){#segmentos .d-glow{opacity:.4;--s:520px!important}}
 /* ===== FAQ centralizado ===== */
-.faq-head{max-width:720px;margin:0 auto clamp(36px,4vw,52px);text-align:center}
+.faq-head{max-width:none;margin:0 auto clamp(36px,4vw,52px);text-align:center}
+.faq-head p{max-width:720px;margin-left:auto!important;margin-right:auto!important}
+@media (min-width:768px){.faq-head h2{white-space:nowrap;max-width:none!important}}
 .faq-head .eyebrow{justify-content:center}
 .faq-head .eyebrow::after{content:"";width:28px;height:2px;border-radius:2px;background:var(--amber-500)}
 .faq-head h2{margin:14px 0 12px;font-size:clamp(29px,3.4vw,44px);line-height:1.12}
