@@ -62,14 +62,12 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "O que a Smartx entrega em um projeto RFID?", "acceptedAnswer": {"@type": "Answer", "text": "Etiquetas, equipamentos de leitura e o sistema que integra as leituras ao seu ERP, WMS ou PDV. Os equipamentos e as tags especiais são de fabricação própria."}},
-        {"@type": "Question", "name": "Posso começar por uma etapa só?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O sistema é modular: dá para começar pelo inventário ou pela expedição e ampliar depois."}},
-        {"@type": "Question", "name": "O sistema integra com o meu ERP?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O X-GRID integra as leituras ao ERP, WMS ou PDV que a sua empresa já usa."}},
-        {"@type": "Question", "name": "Funciona sem internet?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Conferência e inventário podem rodar off-line e enviar o resultado depois."}},
+        {"@type": "Question", "name": "Posso começar por uma etapa só?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O sistema Smartx é modular: você pode começar pelo inventário ou pela expedição e ampliar para outros processos depois, aproveitando as mesmas etiquetas e equipamentos."}},
+        {"@type": "Question", "name": "O sistema integra com o meu ERP?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O X-GRID envia as leituras ao ERP, WMS ou PDV que a sua empresa já usa, para validar cada entrada, saída e inventário."}},
+        {"@type": "Question", "name": "Funciona sem internet?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Conferência e inventário podem rodar off-line e enviar o resultado quando a conexão voltar."}},
         {"@type": "Question", "name": "Qual etiqueta eu preciso?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da superfície, da vida útil e do ambiente. A Smartx tem etiquetas patrimoniais On e Off Metal, têxteis laváveis, descartáveis e tags especiais, todas UHF passivas."}},
-        {"@type": "Question", "name": "Dá para conferir uma caixa sem abrir?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, em aplicações adequadas. Portais, túneis e o Check Pallet leem as etiquetas de caixas e paletes fechados."}},
-        {"@type": "Question", "name": "O RFID substitui o código de barras?", "acceptedAnswer": {"@type": "Answer", "text": "Não necessariamente. As duas tecnologias podem conviver, conforme o processo."}},
-        {"@type": "Question", "name": "Quanto custa um projeto RFID?", "acceptedAnswer": {"@type": "Answer", "text": "Depende dos pontos de leitura, dos equipamentos, das etiquetas e das integrações. Envie sua aplicação para receber uma proposta."}}
+        {"@type": "Question", "name": "O RFID substitui o código de barras?", "acceptedAnswer": {"@type": "Answer", "text": "Não necessariamente. As duas tecnologias podem conviver: o RFID entra onde ler muitos itens de uma vez faz diferença, como inventário e conferência, e o código de barras segue onde já atende bem."}},
+        {"@type": "Question", "name": "Quanto custa um projeto RFID?", "acceptedAnswer": {"@type": "Answer", "text": "Depende dos pontos de leitura, dos equipamentos, das etiquetas e das integrações. Conte a sua aplicação a um especialista Smartx para receber uma proposta."}}
       ]
     }
   ]
@@ -866,6 +864,16 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
 @media (max-width:720px){.seg-card{flex-basis:78%;min-height:220px}.seg-nav{width:42px;height:42px}}
 @media (prefers-reduced-motion:reduce){.seg-track{scroll-behavior:auto}.seg-card,.seg-card::after,.seg-mark{transition:none}}
 @media (max-width:720px){#segmentos .d-glow{opacity:.4;--s:520px!important}}
+/* ===== FAQ centralizado ===== */
+.faq-head{max-width:720px;margin:0 auto clamp(36px,4vw,52px);text-align:center}
+.faq-head .eyebrow{justify-content:center}
+.faq-head .eyebrow::after{content:"";width:28px;height:2px;border-radius:2px;background:var(--amber-500)}
+.faq-head h2{margin:14px 0 12px;font-size:clamp(29px,3.4vw,44px);line-height:1.12}
+.faq-head h2 em{font-style:normal;color:var(--amber-700)}
+.faq-head p{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
+#faq .faq-list{max-width:860px!important;margin-left:auto!important;margin-right:auto!important}
+.faq-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:clamp(32px,3.4vw,44px);text-align:center}
+.faq-more p{margin:0;font-size:16px;font-weight:600;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1353,19 +1361,22 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
       <span class="d-glow" style="--s:520px;--a:.09;left:-200px;top:-160px"></span>
     </div>
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="faq-head reveal">
         <span class="eyebrow">Perguntas frequentes</span>
         <h2 id="faq-title">Dúvidas sobre <em>projeto e sistema RFID</em></h2>
+        <p>As respostas para as perguntas mais comuns antes de começar um projeto.</p>
       </div>
       <div class="faq-list">
-        <details class="reveal"><summary>O que a Smartx entrega em um projeto RFID?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Etiquetas, equipamentos de leitura e o sistema que integra as leituras ao seu ERP, WMS ou PDV. Os equipamentos e as tags especiais são de fabricação própria.</p></details>
-        <details class="reveal"><summary>Posso começar por uma etapa só?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Sim. O sistema é modular: dá para começar pelo inventário ou pela expedição e ampliar depois.</p></details>
-        <details class="reveal"><summary>O sistema integra com o meu ERP?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Sim. O X-GRID integra as leituras ao ERP, WMS ou PDV que a sua empresa já usa.</p></details>
-        <details class="reveal"><summary>Funciona sem internet?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Sim. Conferência e inventário podem rodar off-line e enviar o resultado depois.</p></details>
+        <details class="reveal"><summary>Posso começar por uma etapa só?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Sim. O sistema Smartx é modular: você pode começar pelo inventário ou pela expedição e ampliar para outros processos depois, aproveitando as mesmas etiquetas e equipamentos.</p></details>
+        <details class="reveal d1"><summary>O sistema integra com o meu ERP?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Sim. O X-GRID envia as leituras ao ERP, WMS ou PDV que a sua empresa já usa, para validar cada entrada, saída e inventário.</p></details>
+        <details class="reveal d2"><summary>Funciona sem internet?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Sim. Conferência e inventário podem rodar off-line e enviar o resultado quando a conexão voltar.</p></details>
         <details class="reveal"><summary>Qual etiqueta eu preciso?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Depende da superfície, da vida útil e do ambiente. A Smartx tem etiquetas patrimoniais On e Off Metal, têxteis laváveis, descartáveis e tags especiais, todas UHF passivas.</p></details>
-        <details class="reveal"><summary>Dá para conferir uma caixa sem abrir?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Sim, em aplicações adequadas. Portais, túneis e o Check Pallet leem as etiquetas de caixas e paletes fechados.</p></details>
-        <details class="reveal"><summary>O RFID substitui o código de barras?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Não necessariamente. As duas tecnologias podem conviver, conforme o processo.</p></details>
-        <details class="reveal"><summary>Quanto custa um projeto RFID?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Depende dos pontos de leitura, dos equipamentos, das etiquetas e das integrações. Envie sua aplicação para receber uma proposta.</p></details>
+        <details class="reveal d1"><summary>O RFID substitui o código de barras?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Não necessariamente. As duas tecnologias podem conviver: o RFID entra onde ler muitos itens de uma vez faz diferença, como inventário e conferência, e o código de barras segue onde já atende bem.</p></details>
+        <details class="reveal d2"><summary>Quanto custa um projeto RFID?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Depende dos pontos de leitura, dos equipamentos, das etiquetas e das integrações. Conte a sua aplicação a um especialista Smartx para receber uma proposta.</p></details>
+      </div>
+      <div class="faq-more reveal">
+        <p>Ainda tem dúvidas sobre o seu caso?</p>
+        <button type="button" class="btn btn-slave-whats" data-cta="faq-cta">Falar com especialista <svg class="ico"><use href="#i-arrow"/></svg></button>
       </div>
     </div>
   </section>

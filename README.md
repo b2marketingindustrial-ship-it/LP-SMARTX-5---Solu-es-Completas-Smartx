@@ -10,7 +10,7 @@ URL final proposta: `https://lp.smartx.com.br/solucoes-rfid` (**caminho a confir
 
 `index.html`: página única e autocontida (HTML, CSS e JS inline). Única dependência externa: Google Fonts (Plus Jakarta Sans). Sem menu de navegação, sem botão de WhatsApp e sem formulário próprio. Mesmo design system das LPs 2 e 4.
 
-Seções: topo (H1 + 3 pilares + selos; ilustração do CD conectado) · números e logos de clientes (carrossel) · solução por pilar: Tags (4) · Equipamentos (6) · Sistema (3 camadas) · tabela "o que a solução usa em cada processo" (5) · frase de autoridade + caminho da leitura do chip ao ERP · aplicações (4, com foto) · etapas do atendimento (4) + dados que o cliente pode enviar (6) · segmentos (8) · diferenciais (5) · perguntas frequentes (8, com FAQPage no JSON-LD) · faixa de CTA · cotação.
+Seções: topo (H1 + 3 pilares + selos; ilustração do CD conectado) · números e logos de clientes (carrossel) · solução por pilar: Tags (4) · Equipamentos (6) · Sistema (3 camadas) · tabela "o que a solução usa em cada processo" (5) · frase de autoridade + caminho da leitura do chip ao ERP · aplicações (4, com foto) · etapas do atendimento (4) + dados que o cliente pode enviar (6) · segmentos (8) · diferenciais (5) · perguntas frequentes (6, centralizadas, com FAQPage no JSON-LD) · faixa de CTA · cotação.
 
 Âncoras dos pilares: `#tags`, `#equipamentos`, `#sistema` (os 3 pontos do topo levam até elas).
 
@@ -52,7 +52,7 @@ O catálogo detalhado de cada família continua nas LPs específicas (LP 3 tags;
 
 ## Rastreamento (`data-cta`, para configurar no GTM/GA4)
 
-`header-cta` · `hero-primary` · `hero-secondary` · `hero-pilar-tags` · `hero-pilar-equipamentos` · `hero-pilar-sistema` (links para os pilares) · `linhas-tags` · `linhas-equipamentos` · `linhas-sistema` · `especificacoes-cta` · `processo-cta` · `faixa-cta` · `cotacao-cta` (botão "Falar com especialista" da cotação)
+`header-cta` · `hero-primary` · `hero-secondary` · `hero-pilar-tags` · `hero-pilar-equipamentos` · `hero-pilar-sistema` (links para os pilares) · `linhas-tags` · `linhas-equipamentos` · `linhas-sistema` · `especificacoes-cta` · `processo-cta` · `faixa-cta` · `faq-cta` (botão "Falar com especialista" abaixo das perguntas) · `cotacao-cta` (botão "Falar com especialista" da cotação)
 
 ## Configuração (bloco `CONFIG` no `<script>` final)
 
