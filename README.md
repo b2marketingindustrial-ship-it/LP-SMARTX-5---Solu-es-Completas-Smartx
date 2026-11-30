@@ -52,7 +52,7 @@ O catálogo detalhado de cada família continua nas LPs específicas (LP 3 tags;
 
 ## Rastreamento (`data-cta`, para configurar no GTM/GA4)
 
-`header-cta` · `hero-primary` · `hero-secondary` · `hero-pilar-tags` · `hero-pilar-equipamentos` · `hero-pilar-sistema` (links para os pilares) · `linhas-tags` · `linhas-equipamentos` · `linhas-sistema` · `especificacoes-cta` · `processo-cta` · `faixa-cta`
+`header-cta` · `hero-primary` · `hero-secondary` · `hero-pilar-tags` · `hero-pilar-equipamentos` · `hero-pilar-sistema` (links para os pilares) · `linhas-tags` · `linhas-equipamentos` · `linhas-sistema` · `especificacoes-cta` · `processo-cta` · `faixa-cta` · `cotacao-cta` (botão "Falar com especialista" da cotação)
 
 ## Configuração (bloco `CONFIG` no `<script>` final)
 
