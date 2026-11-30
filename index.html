@@ -659,24 +659,32 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 .step{grid-template-columns:56px 1fr auto!important;padding:26px 0!important}
 .step .s-ico{grid-column:3;align-self:center;width:48px!important;height:48px!important;padding:12px!important;border-radius:12px!important;background:#fff1d6!important;color:#e08f00!important;margin:0 0 0 16px!important;opacity:1!important}
 @media (max-width:980px){.step{grid-template-columns:44px 1fr auto!important}.step .s-ico{display:none!important}}
-/* Hero Soluções: ilustração maior, cartões abaixo dela; pilares numa linha sem quebras ruins */
-@media (min-width:1281px){.hero-inner{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) 300px!important}}
-.hero-visual{display:flex;flex-direction:column;gap:12px}
-.hero-visual::before{display:none}
-.hero-photo{aspect-ratio:4/3!important;width:100%}
-.hero-photo::after{display:none}
-.hero-visual .read-cards{display:flex;gap:12px}
-.hero-visual .read-card,.hero-visual .read-card.r2{position:static!important;flex:1 1 0;min-width:0;gap:10px!important;padding:12px 14px!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.16)!important;background:rgba(22,24,29,.85)!important;box-shadow:none!important}
-.read-card .ico{width:26px!important;height:26px!important;flex:none}
-.read-card b{font-size:14px!important;line-height:1.2}
-.read-card span{font-size:12px!important;line-height:1.3}
+/* ===== Hero Soluções: a ilustração é o plano de fundo de toda a seção; texto + chat por cima ===== */
+.hero-bgimg{min-height:min(760px,calc(100svh - 72px))}
+.hero-bgimg::before{display:none}
+.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#131315}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,19,21,.94) 0%,rgba(19,19,21,.82) 34%,rgba(19,19,21,.38) 62%,rgba(19,19,21,.22) 80%,rgba(19,19,21,.6) 100%),linear-gradient(180deg,rgba(19,19,21,.35) 0%,transparent 25%,transparent 70%,rgba(19,19,21,.75) 100%)}
+.hero-bgimg .hero-inner{grid-template-columns:minmax(0,1fr) 300px!important;gap:40px!important;align-items:end;min-height:inherit;padding-top:48px!important;padding-bottom:48px!important}
+.hero-bgimg .hero-copy{max-width:720px;align-self:center}
+.hero-bgimg .hero-lead{color:#d6d9de}
+.hero-bgimg .hero-points{border-color:rgba(255,255,255,.22)}
+.hero-bgimg .hero-points a{color:#c9ccd2}
+.hero-bgimg .read-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.hero-bgimg .read-card,.hero-bgimg .read-card.r2{position:static!important;display:flex;align-items:center;gap:12px!important;padding:12px 14px!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.2)!important;background:rgba(22,24,29,.62)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:none!important;color:#fff}
+.read-card .ico{width:26px!important;height:26px!important;flex:none;color:var(--amber-500)}
+.read-card b{display:block;font-size:14px!important;line-height:1.2}
+.read-card span{font-size:12px!important;line-height:1.3;color:#c4c7cd}
+.hero-bgimg .hero-chat{align-self:end}
 .hero-points{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:18px 0!important}
 .hero-points li+li{border-left:1px solid rgba(255,255,255,.2)}
 .hero-points a{padding:0 14px!important;align-items:flex-start!important;gap:10px!important;font-size:13px!important}
 .hero-points li:first-child a{padding-left:0!important}
 .hero-points .ico{width:24px!important;height:24px!important;margin-top:2px}
 .hero-points b{font-size:15px!important;line-height:1.2;margin-bottom:2px}
-@media (max-width:980px){.hero-visual .read-cards{flex-direction:column}.hero-points{grid-template-columns:1fr;gap:12px}.hero-points li+li{border-left:0}.hero-points a{padding:0!important}}
+@media (max-width:1280px){.hero-bgimg .hero-inner{grid-template-columns:minmax(0,1fr) 300px!important}.hero-bgimg .hero-chat{order:2}}
+@media (max-width:980px){.hero-bgimg{min-height:0}.hero-bgimg .hero-inner{grid-template-columns:1fr!important;gap:28px!important}.hero-bg img{object-position:55% 50%}.hero-bg::after{background:linear-gradient(180deg,rgba(19,19,21,.9) 0%,rgba(19,19,21,.78) 50%,rgba(19,19,21,.9) 100%)}.hero-bgimg .hero-copy{max-width:none}.hero-points{grid-template-columns:1fr;gap:12px}.hero-points li+li{border-left:0}.hero-points a{padding:0!important}}
+@media (max-width:560px){.hero-bgimg .read-cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -732,7 +740,11 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 
 <main id="topo">
   <!-- HERO -->
-  <section class="hero on-dark" aria-labelledby="hero-title">
+  <section class="hero hero-bgimg on-dark" aria-labelledby="hero-title">
+    <!-- Plano de fundo do hero: a ilustração do centro de distribuição ocupa toda a seção -->
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/hero-solucao-rfid.webp" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
+    </div>
     <div class="wide hero-inner">
       <div class="hero-copy">
         <span class="eyebrow reveal">Um só fornecedor</span>
@@ -752,13 +764,7 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
           <li class="seal"><svg class="ico"><use href="#i-check"/></svg>Fabricação própria</li>
           <li class="seal"><svg class="ico"><use href="#i-check"/></svg>Cobertura técnica nacional</li>
         </ul>
-      </div>
-      <div class="hero-visual reveal d2">
-        <div class="hero-photo">
-          <img src="assets/hero-solucao-rfid.webp" alt="Ilustração de um centro de distribuição com portais, túneis, esteiras e estoque conectados ao sistema Smartx" width="1376" height="768" fetchpriority="high">
-          <span class="pulse" aria-hidden="true"></span><span class="pulse p2" aria-hidden="true"></span>
-        </div>
-        <div class="read-cards"><div class="read-card r2" aria-hidden="true"><svg class="ico"><use href="#i-layers"/></svg><div><b>Um só projeto</b><span>Tags, equipamentos e sistema</span></div></div><div class="read-card" aria-hidden="true"><svg class="ico"><use href="#i-db"/></svg><div><b>Leituras no seu ERP</b><span>Integração com ERP, WMS ou PDV</span></div></div></div>
+        <div class="read-cards reveal d3" aria-hidden="true"><div class="read-card r2"><svg class="ico"><use href="#i-layers"/></svg><div><b>Um só projeto</b><span>Tags, equipamentos e sistema</span></div></div><div class="read-card"><svg class="ico"><use href="#i-db"/></svg><div><b>Leituras no seu ERP</b><span>Integração com ERP, WMS ou PDV</span></div></div></div>
       </div>
         <aside class="hero-chat" aria-label="Atendimento">
           <!-- SHORTCODE DO CHAT (plugin de atendimento) -->

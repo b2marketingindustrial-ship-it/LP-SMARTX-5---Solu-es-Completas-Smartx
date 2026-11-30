@@ -34,7 +34,7 @@ O catálogo detalhado de cada família continua nas LPs específicas (LP 3 tags;
 
 ## Direção visual (revisão de 30/11/2026, igual nas 5 LPs)
 
-- **Hero** de ponta a ponta, colado no header, cantos arredondados só embaixo; 3 colunas (texto · visual · chat de 300px) com o texto mais largo; cabe na dobra de 900px.
+- **Hero** de ponta a ponta, colado no header, cantos arredondados só embaixo. Nesta LP a ilustração do CD (`hero-solucao-rfid.webp`) é o plano de fundo de toda a seção, com gradiente escuro à esquerda para o texto; 2 colunas (texto até 720px · chat de 300px alinhado embaixo), com os 2 cartões "Um só projeto"/"Leituras no seu ERP" em vidro fosco abaixo dos selos. Altura ~795px a 1440px (cabe na dobra de 900px).
 - **Seções** em faixas retas (sem cartão), respiro de 96px (64px no celular), fundo alternado branco/cinza `#f5f5f3` entre as claras; cabeçalhos à esquerda.
 - **Ordem** "produto primeiro": prova → linhas → tabela → dor → aplicações → como funciona → segmentos → diferenciais → faixa âmbar → FAQ → cotação.
 - **Prova**: números soltos com divisórias + logos em cartões num carrossel. **Diferenciais**: título, texto e CTA à esquerda; cartão escuro "Fabricação própria" + 2×2.
