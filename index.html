@@ -740,6 +740,36 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 @media (max-width:980px){.trust{grid-template-columns:1fr}.trust-logos{margin:0 -16px}}
 @media (max-width:420px){.trust-stats div:nth-child(even){padding-left:16px}.trust-stats dd{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.trust-logos .marquee{overflow-x:auto}}
+/* ===== Hero: altura menor, coluna vazia para a ilustração e hub animado ===== */
+.hero-bgimg{min-height:clamp(600px,calc(100svh - 120px),680px)!important}
+.hero-bgimg .hero-inner{align-items:center!important;padding-top:40px!important;padding-bottom:40px!important}
+.hero-bgimg .hero-chat{align-self:center!important}
+.hero-window{display:none}
+@media (min-width:1281px){
+  .hero-bgimg .hero-inner{grid-template-columns:minmax(0,760px) minmax(0,1fr) 300px!important}
+  .hero-window{display:block;align-self:stretch}
+}
+.hero-scene{position:absolute;inset:0}
+.hero-bg .hero-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero-scene.placed{inset:auto}
+.hero-scene.placed img{object-fit:fill}
+.hero-scene.fade-left img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+@media (min-width:981px){.hero-bg::after{background:
+  linear-gradient(90deg,rgba(19,19,21,.94) 0,rgba(19,19,21,.84) calc(var(--tx,46vw) - 240px),rgba(19,19,21,.6) calc(var(--tx,46vw) - 40px),rgba(19,19,21,0) calc(var(--tx,46vw) + 110px),rgba(19,19,21,0) calc(100% - 520px),rgba(19,19,21,.3) calc(100% - 200px),rgba(19,19,21,.55) 100%),
+  linear-gradient(180deg,rgba(19,19,21,.3) 0%,transparent 18%,transparent 70%,rgba(19,19,21,.7) 100%)!important}}
+/* hub central: anéis da primeira versão + brilho que respira */
+.hero-scene .pulse{display:none;left:50%;top:23.2%;z-index:2;width:clamp(48px,4.6vw,80px)}
+.hero-scene.placed .pulse{display:block}
+.hero-scene .pulse.p2{animation-delay:.93s}
+.hero-scene .pulse.p3{animation-delay:1.86s}
+.hero-scene .pulse.node{width:clamp(26px,2.2vw,38px);border-width:1.5px;animation-duration:3.4s}
+.hero-scene .pulse.n1{left:58.4%;top:19.5%;animation-delay:.5s}
+.hero-scene .pulse.n2{left:89.2%;top:27.6%;animation-delay:1.7s}
+.hub-glow{display:none;position:absolute;left:50%;top:23.2%;z-index:1;width:clamp(180px,16vw,300px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(245,164,12,.38) 0%,rgba(245,164,12,.12) 38%,transparent 70%);mix-blend-mode:screen;animation:hubGlow 3.2s ease-in-out infinite;pointer-events:none}
+.hero-scene.placed .hub-glow{display:block}
+@keyframes hubGlow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@media (max-width:980px){.hero-bgimg{min-height:0!important}}
+@media (prefers-reduced-motion:reduce){.hub-glow{animation:none;opacity:.8}}
 </style>
 </head>
 <body>
@@ -798,7 +828,13 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
   <section class="hero hero-bgimg on-dark" aria-labelledby="hero-title">
     <!-- Plano de fundo do hero: a ilustração do centro de distribuição ocupa toda a seção -->
     <div class="hero-bg" aria-hidden="true">
-      <img src="assets/hero-solucao-rfid.webp" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
+      <!-- A cena é posicionada pelo JS para o hub central cair na coluna vazia entre texto e chat -->
+      <div class="hero-scene">
+        <img src="assets/hero-solucao-rfid.webp" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
+        <span class="hub-glow"></span>
+        <span class="pulse"></span><span class="pulse p2"></span><span class="pulse p3"></span>
+        <span class="pulse node n1"></span><span class="pulse node n2"></span>
+      </div>
     </div>
     <div class="wide hero-inner">
       <div class="hero-copy">
@@ -815,6 +851,7 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
           <li><a href="#sistema" data-cta="hero-pilar-sistema" data-produto="Sistema Smartx"><svg class="ico"><use href="#i-db"/></svg><span><b>Sistema Smartx</b>integrado ao ERP e WMS</span></a></li>
         </ul>
       </div>
+        <div class="hero-window" aria-hidden="true"></div>
         <aside class="hero-chat" aria-label="Atendimento">
           <!-- SHORTCODE DO CHAT (plugin de atendimento) -->
           <div class="shortcode-slot" id="shortcode-chat">[atendimento_chat id="default"]</div>
@@ -1311,6 +1348,39 @@ var TRACKING = (function(){
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero: posiciona a ilustração para o hub central (50% x 23,2% da imagem) cair
+  // no meio da coluna vazia entre o texto e o chat, com a menor ampliação possível.
+  (function(){
+    var hero = $('.hero-bgimg'), scene = $('.hero-scene');
+    if (!hero || !scene) return;
+    var RATIO = 768 / 1376, HX = .5, HY = .232;
+    function place(){
+      var hr = hero.getBoundingClientRect(), W0 = hr.width, H0 = hr.height;
+      if (W0 < 981) { scene.className = 'hero-scene'; scene.removeAttribute('style'); return; }
+      var win = $('.hero-window'), chat = $('.hero-chat'), lead = $('.hero-lead'), hx;
+      var wr = win && win.getBoundingClientRect();
+      if (wr && wr.width > 40) hx = wr.left + wr.width / 2 - hr.left;
+      else if (chat && lead) hx = (lead.getBoundingClientRect().right + chat.getBoundingClientRect().left) / 2 - hr.left;
+      else hx = W0 * .62;
+      var hy = H0 * .26;
+      var w = Math.max(2 * (W0 - hx), H0 / RATIO, (hy / HY) / RATIO, ((H0 - hy) / (1 - HY)) / RATIO);
+      var h = w * RATIO;
+      var x = hx - HX * w;
+      var y = Math.min(0, Math.max(H0 - h, hy - HY * h));
+      var lr = lead ? lead.getBoundingClientRect().right : 0, h1r = 0;
+      var h1 = $('.hero h1');
+      if (h1) { var rg = document.createRange(); rg.selectNodeContents(h1); Array.prototype.forEach.call(rg.getClientRects(), function(r){ h1r = Math.max(h1r, r.right); }); }
+      scene.parentNode.style.setProperty('--tx', (Math.max(lr, h1r) - hr.left) + 'px');
+      scene.className = 'hero-scene placed' + (x > 1 ? ' fade-left' : '');
+      scene.style.left = x + 'px'; scene.style.top = y + 'px';
+      scene.style.width = w + 'px'; scene.style.height = h + 'px';
+    }
+    place();
+    addEventListener('resize', place);
+    addEventListener('load', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  })();
   var hasIO = 'IntersectionObserver' in window;
 
 
