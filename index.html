@@ -717,6 +717,29 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 .seg-grid li>span:last-child{font-size:14.5px;line-height:1.5;color:#a7acb5}
 @media (max-width:1080px){.seg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.seg-grid{grid-template-columns:1fr}.seg-grid li{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:14px;padding:16px 18px}.seg-ico{margin-bottom:0;width:40px;height:40px}.seg-grid li>span:last-child{flex-basis:100%}}
+/* ===== Prova: título + números 2x2 à esquerda, logos em duas fileiras à direita ===== */
+.proof{padding:clamp(64px,7vw,104px) 0!important}
+.trust{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,80px);align-items:center}
+.trust-copy h2{margin:14px 0 0;font-size:clamp(28px,2.8vw,40px);line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
+.trust-copy h2 em{font-style:normal;color:var(--amber-700)}
+.trust-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:clamp(28px,3vw,40px) 0 0}
+.trust-stats div{padding:20px 0 4px;border-top:1px solid var(--line-strong)}
+.trust-stats div:nth-child(odd){padding-right:20px}
+.trust-stats div:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+.trust-stats div:nth-child(n+3){margin-top:16px}
+.trust-stats dt{display:flex;align-items:baseline;gap:2px;line-height:1}
+.trust-stats dt b{font-size:clamp(40px,3.8vw,54px);font-weight:800;letter-spacing:-.045em;color:var(--ink)}
+.trust-stats dt em{font-style:normal;font-size:clamp(26px,2.4vw,34px);font-weight:800;color:var(--amber-600)}
+.trust-stats dd{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--muted)}
+.trust-logos{display:flex;flex-direction:column;gap:14px;min-width:0}
+.trust-logos .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.trust-logos .marquee-track{animation-duration:40s}
+.trust-logos .marquee:nth-child(3) .marquee-track{animation-duration:46s}
+.trust-logos .marquee.rev .marquee-track{animation-direction:reverse;animation-duration:54s}
+.trust-logos .marquee li{height:84px!important;min-width:168px}
+@media (max-width:980px){.trust{grid-template-columns:1fr}.trust-logos{margin:0 -16px}}
+@media (max-width:420px){.trust-stats div:nth-child(even){padding-left:16px}.trust-stats dd{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.trust-logos .marquee{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -800,44 +823,63 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
   </section>
 
   <!-- CLIENTES E NÚMEROS -->
-  <section class="bgw proof" aria-label="Clientes e números">
+  <section class="bgw proof" aria-labelledby="trust-title">
     <div class="deco" aria-hidden="true">
       <span class="d-grid" style="--m:radial-gradient(65% 100% at 50% 0%,#000,transparent 75%)"></span>
       <span class="d-glow" style="--s:560px;--a:.10;left:-200px;top:-220px"></span>
       <span class="d-glow" style="--s:560px;--a:.09;right:-220px;bottom:-280px"></span>
     </div>
     <div class="wrap">
-      <div class="stats">
-        <div class="stat reveal"><b>2004</b><span>ano em que começamos no RFID</span></div>
-        <div class="stat reveal"><b>500+</b><span>clientes atendidos</span></div>
-        <div class="stat reveal d1"><b>10M+</b><span>tags implantadas</span></div>
-        <div class="stat reveal d2"><b>99,9%</b><span>de precisão</span></div>
-      </div>
-      <p class="logos-title">Empresas que confiam na Smartx</p>
-      <div class="marquee" aria-label="Logos de clientes">
-        <div class="marquee-track">
-          <ul>
-            <li><img src="assets/clientes/renner.webp" alt="Renner" width="360" height="66" loading="lazy"></li>
-            <li><img src="assets/clientes/riachuelo.webp" alt="Riachuelo" width="360" height="44" loading="lazy"></li>
-            <li><img src="assets/clientes/havan.webp" alt="Havan" width="209" height="120" loading="lazy"></li>
-            <li><img src="assets/clientes/mercedes-benz.webp" alt="Mercedes-Benz" width="360" height="92" loading="lazy"></li>
-            <li><img src="assets/clientes/embraer.webp" alt="Embraer" width="360" height="61" loading="lazy"></li>
-            <li><img src="assets/clientes/samsung.webp" alt="Samsung" width="360" height="119" loading="lazy"></li>
-            <li><img src="assets/clientes/id-logistics.webp" alt="ID Logistics" width="180" height="120" loading="lazy"></li>
-            <li><img src="assets/clientes/alsco.webp" alt="Alsco" width="334" height="120" loading="lazy"></li>
-            <li><img src="assets/clientes/hm.webp" alt="H&amp;M" width="182" height="120" loading="lazy"></li>
-            <li><img src="assets/clientes/o-boticario.webp" alt="O Boticário" width="325" height="120" loading="lazy"></li>
-            <li><img src="assets/clientes/globo.webp" alt="Globo" width="143" height="120" loading="lazy"></li>
-            <li><img src="assets/clientes/latam.webp" alt="LATAM" width="360" height="110" loading="lazy"></li>
-            <li><img src="assets/clientes/nike.webp" alt="Nike" width="230" height="120" loading="lazy"></li>
-            <li><img src="assets/clientes/new-balance.webp" alt="New Balance" width="219" height="120" loading="lazy"></li>
-            <li><img src="assets/clientes/fila.webp" alt="Fila" width="360" height="119" loading="lazy"></li>
-            <li><img src="assets/clientes/electrolux.webp" alt="Electrolux" width="360" height="56" loading="lazy"></li>
-            <li><img src="assets/clientes/nissan.webp" alt="Nissan" width="141" height="120" loading="lazy"></li>
-            <li><img src="assets/clientes/continental.webp" alt="Continental" width="360" height="66" loading="lazy"></li>
-            <li><img src="assets/clientes/jbs.webp" alt="JBS" width="303" height="120" loading="lazy"></li>
-            <li><img src="assets/clientes/swift.webp" alt="Swift" width="360" height="85" loading="lazy"></li>
-          </ul>
+      <div class="trust">
+        <div class="trust-copy reveal">
+          <span class="eyebrow">Quem confia na Smartx</span>
+          <h2 id="trust-title">Grandes operações já rodam com <em>RFID Smartx</em></h2>
+          <dl class="trust-stats">
+            <div><dt><b>20</b><em>+</em></dt><dd>anos em RFID</dd></div>
+            <div><dt><b>500</b><em>+</em></dt><dd>clientes atendidos</dd></div>
+            <div><dt><b>10</b><em>M+</em></dt><dd>tags implantadas</dd></div>
+            <div><dt><b>99,9</b><em>%</em></dt><dd>de precisão nas leituras</dd></div>
+          </dl>
+        </div>
+        <div class="trust-logos reveal d1">
+          <div class="marquee" aria-label="Logos de clientes">
+            <div class="marquee-track">
+              <ul>
+                <li><img src="assets/clientes/renner.webp" alt="Renner" width="360" height="66" loading="lazy"></li>
+                <li><img src="assets/clientes/riachuelo.webp" alt="Riachuelo" width="360" height="44" loading="lazy"></li>
+                <li><img src="assets/clientes/havan.webp" alt="Havan" width="209" height="120" loading="lazy"></li>
+                <li><img src="assets/clientes/mercedes-benz.webp" alt="Mercedes-Benz" width="360" height="92" loading="lazy"></li>
+                <li><img src="assets/clientes/embraer.webp" alt="Embraer" width="360" height="61" loading="lazy"></li>
+                <li><img src="assets/clientes/samsung.webp" alt="Samsung" width="360" height="119" loading="lazy"></li>
+                <li><img src="assets/clientes/id-logistics.webp" alt="ID Logistics" width="180" height="120" loading="lazy"></li>
+              </ul>
+            </div>
+          </div>
+          <div class="marquee rev" aria-label="Logos de clientes">
+            <div class="marquee-track">
+              <ul>
+                <li><img src="assets/clientes/alsco.webp" alt="Alsco" width="334" height="120" loading="lazy"></li>
+                <li><img src="assets/clientes/hm.webp" alt="H&amp;M" width="182" height="120" loading="lazy"></li>
+                <li><img src="assets/clientes/o-boticario.webp" alt="O Boticário" width="325" height="120" loading="lazy"></li>
+                <li><img src="assets/clientes/globo.webp" alt="Globo" width="143" height="120" loading="lazy"></li>
+                <li><img src="assets/clientes/latam.webp" alt="LATAM" width="360" height="110" loading="lazy"></li>
+                <li><img src="assets/clientes/nike.webp" alt="Nike" width="230" height="120" loading="lazy"></li>
+                <li><img src="assets/clientes/new-balance.webp" alt="New Balance" width="219" height="120" loading="lazy"></li>
+              </ul>
+            </div>
+          </div>
+          <div class="marquee" aria-label="Logos de clientes">
+            <div class="marquee-track">
+              <ul>
+                <li><img src="assets/clientes/fila.webp" alt="Fila" width="360" height="119" loading="lazy"></li>
+                <li><img src="assets/clientes/electrolux.webp" alt="Electrolux" width="360" height="56" loading="lazy"></li>
+                <li><img src="assets/clientes/nissan.webp" alt="Nissan" width="141" height="120" loading="lazy"></li>
+                <li><img src="assets/clientes/continental.webp" alt="Continental" width="360" height="66" loading="lazy"></li>
+                <li><img src="assets/clientes/jbs.webp" alt="JBS" width="303" height="120" loading="lazy"></li>
+                <li><img src="assets/clientes/swift.webp" alt="Swift" width="360" height="85" loading="lazy"></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1278,8 +1320,7 @@ var TRACKING = (function(){
   } else { $$('.reveal').forEach(function(el){ el.classList.add('in'); }); }
 
   // Logos: duplica a lista para o carrossel contínuo
-  var track = $('.marquee-track');
-  if (track && !reduce) { var clone = track.firstElementChild.cloneNode(true); clone.setAttribute('aria-hidden','true'); clone.querySelectorAll('img').forEach(function(i){ i.alt=''; }); track.appendChild(clone); }
+  if (!reduce) $$('.marquee-track').forEach(function(track){ var clone = track.firstElementChild.cloneNode(true); clone.setAttribute('aria-hidden','true'); clone.querySelectorAll('img').forEach(function(i){ i.alt=''; }); track.appendChild(clone); });
 
 
   // FAQ
