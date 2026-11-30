@@ -708,15 +708,8 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 @media (min-width:981px){.section-head .head-side{grid-column:2;margin-bottom:6px}}
 @media (max-width:980px){.section-head .head-side{margin-top:14px}}
 /* ===== Segmentos em cartões ===== */
-.seg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.seg-grid li{display:flex;flex-direction:column;gap:8px;padding:22px 22px 24px;border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .2s,transform .2s,background .2s}
-.seg-grid li:hover{border-color:rgba(245,164,12,.55);background:linear-gradient(180deg,rgba(245,164,12,.10),rgba(255,255,255,.02));transform:translateY(-2px)}
 .seg-ico{display:grid;place-items:center;width:44px;height:44px;margin-bottom:8px;border-radius:12px;background:rgba(245,164,12,.12);border:1px solid rgba(245,164,12,.25)}
 .seg-ico .ico{width:22px;height:22px;color:var(--amber-500);stroke-width:1.7}
-.seg-grid b{font-size:17px;line-height:1.25;letter-spacing:-.01em;color:#fff}
-.seg-grid li>span:last-child{font-size:14.5px;line-height:1.5;color:#a7acb5}
-@media (max-width:1080px){.seg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.seg-grid{grid-template-columns:1fr}.seg-grid li{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:14px;padding:16px 18px}.seg-ico{margin-bottom:0;width:40px;height:40px}.seg-grid li>span:last-child{flex-basis:100%}}
 /* ===== Prova: título + números 2x2 à esquerda, logos em duas fileiras à direita ===== */
 .proof{padding:clamp(64px,7vw,104px) 0!important}
 .trust{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,80px);align-items:center}
@@ -840,6 +833,38 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
 .yt-tag-x{margin-left:-8px;white-space:pre}
 @media (max-width:560px){.yt-tag-x{display:none}.yt-tag{left:12px;top:12px}}
 @media (prefers-reduced-motion:reduce){.yt-btn::before,.yt-btn::after{animation:none;opacity:0}}
+/* ===== Segmentos em carrossel ===== */
+.seg-carousel{--bleed:max(0px,calc((100vw - 100%) / 2));position:relative}
+.seg-track{display:flex;gap:16px;margin:0 calc(var(--bleed) * -1) 0 0;padding:10px var(--bleed) 10px 0;list-style:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--bleed) - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - var(--bleed) - 40px),transparent)}
+.seg-track::-webkit-scrollbar{display:none}
+.seg-track:focus-visible{outline:2px solid var(--amber-500);outline-offset:6px;border-radius:12px}
+.seg-track.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.seg-track.dragging .seg-card{pointer-events:none}
+.seg-card{position:relative;flex:0 0 clamp(260px,26vw,340px);min-height:248px;display:flex;flex-direction:column;gap:10px;padding:24px 24px 26px;overflow:hidden;scroll-snap-align:start;border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .3s,transform .3s,background .3s;user-select:none}
+.seg-card::after{content:"";position:absolute;left:24px;right:24px;bottom:0;height:2px;border-radius:2px;background:var(--amber-500);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.seg-card:hover,.seg-card.is-active{border-color:rgba(245,164,12,.5);background:linear-gradient(180deg,rgba(245,164,12,.12),rgba(255,255,255,.02));transform:translateY(-4px)}
+.seg-card:hover::after,.seg-card.is-active::after{transform:scaleX(1)}
+.seg-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.seg-top .seg-ico{margin-bottom:0;width:52px;height:52px;border-radius:14px}
+.seg-top .seg-ico .ico{width:26px;height:26px}
+.seg-n{font-size:13px;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.32)}
+.seg-card b{font-size:19px;line-height:1.25;letter-spacing:-.01em;color:#fff}
+.seg-desc{font-size:15px;line-height:1.55;color:#a7acb5}
+.seg-mark{position:absolute;right:-18px;bottom:-22px;width:120px;height:120px;color:rgba(245,164,12,.07);stroke-width:1.2;transition:color .3s,transform .5s}
+.seg-card:hover .seg-mark,.seg-card.is-active .seg-mark{color:rgba(245,164,12,.16);transform:rotate(-8deg) scale(1.05)}
+.seg-controls{display:flex;align-items:center;gap:14px;margin-top:28px}
+.seg-progress{position:relative;flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.seg-progress span{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--p,.11));background:var(--amber-500);transition:transform .35s ease}
+.seg-count{min-width:64px;text-align:right;font-size:13px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.45)}
+.seg-count b{color:#fff}
+.seg-nav{display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.04);color:#fff;cursor:pointer;transition:background .2s,border-color .2s,color .2s,opacity .2s}
+.seg-nav .ico{width:18px;height:18px}
+.seg-nav.prev .ico{transform:rotate(180deg)}
+.seg-nav:hover{background:var(--amber-500);border-color:var(--amber-500);color:#0e1013}
+.seg-nav:disabled{opacity:.35;cursor:default;background:none;border-color:rgba(255,255,255,.2);color:#fff}
+.seg-nav:focus-visible{outline:2px solid var(--amber-500);outline-offset:3px}
+@media (max-width:720px){.seg-card{flex-basis:78%;min-height:220px}.seg-nav{width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){.seg-track{scroll-behavior:auto}.seg-card,.seg-card::after,.seg-mark{transition:none}}
 </style>
 </head>
 <body>
@@ -1207,17 +1232,70 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
         <h2 id="seg-title">RFID para indústria, <em>logística e varejo</em></h2>
         <p>Sistema RFID industrial para confecções, centros de distribuição, lojas e gestão de ativos.</p>
       </div>
-      <ul class="seg-grid">
-        <li class="reveal"><span class="seg-ico"><svg class="ico"><use href="#i-shirt"/></svg></span><b>Têxtil e calçados</b><span>Conferência de peças, inventário de loja e expedição por caixa.</span></li>
-        <li class="reveal d1"><span class="seg-ico"><svg class="ico"><use href="#i-truck"/></svg></span><b>Logística e CDs</b><span>Recebimento, expedição e rastreio de caixas e paletes.</span></li>
-        <li class="reveal d2"><span class="seg-ico"><svg class="ico"><use href="#i-store"/></svg></span><b>Varejo e lojas</b><span>Inventário de loja, reposição e prevenção de perdas.</span></li>
-        <li class="reveal d3"><span class="seg-ico"><svg class="ico"><use href="#i-factory"/></svg></span><b>Indústria de transformação</b><span>Rastreio de peças, ferramentas e etapas da produção.</span></li>
-        <li class="reveal"><span class="seg-ico"><svg class="ico"><use href="#i-laptop"/></svg></span><b>Gestão patrimonial</b><span>Inventário, localização e baixa de bens e ativos.</span></li>
-        <li class="reveal d1"><span class="seg-ico"><svg class="ico"><use href="#i-wash"/></svg></span><b>Lavanderia industrial</b><span>Contagem de peças por lote e controle de ciclos de lavagem.</span></li>
-        <li class="reveal d2"><span class="seg-ico"><svg class="ico"><use href="#i-chip"/></svg></span><b>Eletrônicos</b><span>Rastreio de componentes, lotes e números de série.</span></li>
-        <li class="reveal"><span class="seg-ico"><svg class="ico"><use href="#i-gem"/></svg></span><b>Joias e acessórios</b><span>Inventário de vitrine e cofre, peça a peça.</span></li>
-        <li class="reveal d1"><span class="seg-ico"><svg class="ico"><use href="#i-layers"/></svg></span><b>Outras aplicações</b><span>Projeto sob medida para o seu processo e o seu ambiente.</span></li>
-      </ul>
+      <div class="seg-carousel reveal" role="region" aria-roledescription="carrossel" aria-label="Segmentos atendidos">
+        <ul class="seg-track" tabindex="0">
+          <li class="seg-card" role="group" aria-roledescription="slide" aria-label="1 de 9: Têxtil e calçados">
+            <span class="seg-top"><span class="seg-ico"><svg class="ico"><use href="#i-shirt"/></svg></span><span class="seg-n">01</span></span>
+            <b>Têxtil e calçados</b>
+            <span class="seg-desc">Conferência de peças, inventário de loja e expedição por caixa.</span>
+            <svg class="seg-mark ico" aria-hidden="true"><use href="#i-shirt"/></svg>
+          </li>
+          <li class="seg-card" role="group" aria-roledescription="slide" aria-label="2 de 9: Logística e CDs">
+            <span class="seg-top"><span class="seg-ico"><svg class="ico"><use href="#i-truck"/></svg></span><span class="seg-n">02</span></span>
+            <b>Logística e CDs</b>
+            <span class="seg-desc">Recebimento, expedição e rastreio de caixas e paletes.</span>
+            <svg class="seg-mark ico" aria-hidden="true"><use href="#i-truck"/></svg>
+          </li>
+          <li class="seg-card" role="group" aria-roledescription="slide" aria-label="3 de 9: Varejo e lojas">
+            <span class="seg-top"><span class="seg-ico"><svg class="ico"><use href="#i-store"/></svg></span><span class="seg-n">03</span></span>
+            <b>Varejo e lojas</b>
+            <span class="seg-desc">Inventário de loja, reposição e prevenção de perdas.</span>
+            <svg class="seg-mark ico" aria-hidden="true"><use href="#i-store"/></svg>
+          </li>
+          <li class="seg-card" role="group" aria-roledescription="slide" aria-label="4 de 9: Indústria de transformação">
+            <span class="seg-top"><span class="seg-ico"><svg class="ico"><use href="#i-factory"/></svg></span><span class="seg-n">04</span></span>
+            <b>Indústria de transformação</b>
+            <span class="seg-desc">Rastreio de peças, ferramentas e etapas da produção.</span>
+            <svg class="seg-mark ico" aria-hidden="true"><use href="#i-factory"/></svg>
+          </li>
+          <li class="seg-card" role="group" aria-roledescription="slide" aria-label="5 de 9: Gestão patrimonial">
+            <span class="seg-top"><span class="seg-ico"><svg class="ico"><use href="#i-laptop"/></svg></span><span class="seg-n">05</span></span>
+            <b>Gestão patrimonial</b>
+            <span class="seg-desc">Inventário, localização e baixa de bens e ativos.</span>
+            <svg class="seg-mark ico" aria-hidden="true"><use href="#i-laptop"/></svg>
+          </li>
+          <li class="seg-card" role="group" aria-roledescription="slide" aria-label="6 de 9: Lavanderia industrial">
+            <span class="seg-top"><span class="seg-ico"><svg class="ico"><use href="#i-wash"/></svg></span><span class="seg-n">06</span></span>
+            <b>Lavanderia industrial</b>
+            <span class="seg-desc">Contagem de peças por lote e controle de ciclos de lavagem.</span>
+            <svg class="seg-mark ico" aria-hidden="true"><use href="#i-wash"/></svg>
+          </li>
+          <li class="seg-card" role="group" aria-roledescription="slide" aria-label="7 de 9: Eletrônicos">
+            <span class="seg-top"><span class="seg-ico"><svg class="ico"><use href="#i-chip"/></svg></span><span class="seg-n">07</span></span>
+            <b>Eletrônicos</b>
+            <span class="seg-desc">Rastreio de componentes, lotes e números de série.</span>
+            <svg class="seg-mark ico" aria-hidden="true"><use href="#i-chip"/></svg>
+          </li>
+          <li class="seg-card" role="group" aria-roledescription="slide" aria-label="8 de 9: Joias e acessórios">
+            <span class="seg-top"><span class="seg-ico"><svg class="ico"><use href="#i-gem"/></svg></span><span class="seg-n">08</span></span>
+            <b>Joias e acessórios</b>
+            <span class="seg-desc">Inventário de vitrine e cofre, peça a peça.</span>
+            <svg class="seg-mark ico" aria-hidden="true"><use href="#i-gem"/></svg>
+          </li>
+          <li class="seg-card" role="group" aria-roledescription="slide" aria-label="9 de 9: Outras aplicações">
+            <span class="seg-top"><span class="seg-ico"><svg class="ico"><use href="#i-layers"/></svg></span><span class="seg-n">09</span></span>
+            <b>Outras aplicações</b>
+            <span class="seg-desc">Projeto sob medida para o seu processo e o seu ambiente.</span>
+            <svg class="seg-mark ico" aria-hidden="true"><use href="#i-layers"/></svg>
+          </li>
+        </ul>
+        <div class="seg-controls">
+          <div class="seg-progress" aria-hidden="true"><span></span></div>
+          <span class="seg-count" aria-live="polite"><b>01</b> / 09</span>
+          <button type="button" class="seg-nav prev" aria-label="Segmento anterior"><svg class="ico"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="seg-nav next" aria-label="Próximo segmento"><svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1427,6 +1505,49 @@ var TRACKING = (function(){
       dataLayer.push({event:'video_play', video_id:id, video_local:'do-chip-ao-erp'});
     });
   });
+
+  // Segmentos: carrossel com setas, arrasto, progresso e avanço automático
+  (function(){
+    var root = $('.seg-carousel'); if (!root) return;
+    var track = root.querySelector('.seg-track'), cards = Array.prototype.slice.call(track.children);
+    var prev = root.querySelector('.prev'), next = root.querySelector('.next');
+    var bar = root.querySelector('.seg-progress span'), count = root.querySelector('.seg-count b');
+    var total = cards.length, timer = null, hold = 0, visible = false;
+    function step(){ return cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth; }
+    function maxScroll(){ return track.scrollWidth - track.clientWidth; }
+    function index(){ return Math.min(total - 1, Math.round(track.scrollLeft / step())); }
+    function update(){
+      var i = index(), atEnd = track.scrollLeft >= maxScroll() - 4;
+      if (atEnd) i = total - 1;
+      cards.forEach(function(c, k){ c.classList.toggle('is-active', k === i); });
+      count.textContent = String(i + 1).padStart(2, '0');
+      bar.style.setProperty('--p', ((i + 1) / total).toFixed(3));
+      prev.disabled = track.scrollLeft <= 4; next.disabled = atEnd;
+    }
+    function go(dir){ track.scrollBy({left: dir * step(), behavior: reduce ? 'auto' : 'smooth'}); }
+    function pause(ms){ hold = Date.now() + (ms || 9000); }
+    prev.addEventListener('click', function(){ pause(); go(-1); });
+    next.addEventListener('click', function(){ pause(); go(1); });
+    track.addEventListener('scroll', function(){ window.requestAnimationFrame(update); }, {passive:true});
+    track.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { e.preventDefault(); pause(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); pause(); go(-1); } });
+    ['mouseenter','focusin','touchstart'].forEach(function(ev){ root.addEventListener(ev, function(){ pause(60000); }, {passive:true}); });
+    ['mouseleave','focusout'].forEach(function(ev){ root.addEventListener(ev, function(){ pause(4000); }); });
+    // arrastar com o mouse
+    var down = false, startX = 0, startL = 0, moved = false;
+    track.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse') return; down = true; moved = false; startX = e.clientX; startL = track.scrollLeft; });
+    window.addEventListener('pointermove', function(e){ if (!down) return; var dx = e.clientX - startX; if (Math.abs(dx) > 4) { moved = true; track.classList.add('dragging'); } track.scrollLeft = startL - dx; });
+    window.addEventListener('pointerup', function(){ if (!down) return; down = false; if (moved) { track.classList.remove('dragging'); var i = index(); track.scrollTo({left: Math.min(i * step(), maxScroll()), behavior: 'smooth'}); pause(); } });
+    // avanço automático só com a seção visível e sem preferência por menos movimento
+    if (!reduce) {
+      if (hasIO) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }, {threshold:.35}).observe(root); else visible = true;
+      timer = setInterval(function(){
+        if (!visible || Date.now() < hold || document.hidden) return;
+        if (track.scrollLeft >= maxScroll() - 4) track.scrollTo({left: 0, behavior: 'smooth'}); else go(1);
+      }, 3200);
+    }
+    addEventListener('resize', update);
+    update();
+  })();
 
   // FAQ
   $$('.faq details').forEach(function(d){ d.addEventListener('toggle', function(){ if (d.open) dataLayer.push({event:'faq_open', pergunta:d.querySelector('summary').textContent.trim()}); }); });
