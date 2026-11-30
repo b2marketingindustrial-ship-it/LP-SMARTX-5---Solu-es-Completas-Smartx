@@ -145,7 +145,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,3.6vw,64px);align-items:center;padding:clamp(36px,3.4vw,56px) 0 clamp(44px,4.4vw,72px)}
 .hero .eyebrow{gap:clamp(12px,1.3vw,22px);font-size:clamp(12px,1.05vw,17.5px);letter-spacing:.12em}
 .hero .eyebrow::before{width:clamp(28px,2.8vw,46px)}
-.hero h1{margin:clamp(18px,2vw,28px) 0 clamp(16px,1.6vw,24px);font-size:clamp(36px,3.9vw,62px);line-height:1.07;letter-spacing:-.018em;color:#fff;text-wrap:wrap}
+.hero h1{margin:clamp(18px,2vw,28px) 0 clamp(16px,1.6vw,24px);font-size:clamp(30px,2.9vw,44px);line-height:1.07;letter-spacing:-.018em;color:#fff;text-wrap:wrap}
 .hero h1 .accent{color:var(--amber-500)}
 .hero-lead{max-width:30em;font-size:clamp(17px,1.4vw,23px);line-height:1.45;color:#c4c7cd}
 .hero-actions{display:flex;flex-wrap:wrap;gap:clamp(12px,1.6vw,26px);margin-top:clamp(26px,2.8vw,46px)}
@@ -555,6 +555,13 @@ main>section.bgs{background:#f5f5f3!important}
 .section-head{margin-bottom:clamp(40px,5vw,56px)!important}
 .section-head .eyebrow::after{display:none!important}
 .section-head p,.sec-head .lead,.sec-head.center .lead{margin-left:0!important;margin-right:0!important}
+/* Título e descrição lado a lado */
+@media (min-width:981px){
+  .section-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,4vw,64px);align-items:end;max-width:none!important}
+  .section-head .eyebrow{grid-column:1/-1}
+  .section-head h2{grid-column:1;margin-bottom:0!important}
+  .section-head p{grid-column:2;margin:0 0 6px!important;max-width:none!important}
+}
 .cta-row,.sec-cta{justify-content:flex-start!important}
 /* 9 Prova: números soltos com divisórias + logos em cartões num carrossel */
 .proof .stats{display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:24px 0!important;max-width:none!important;margin:0!important}
@@ -666,7 +673,7 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,19,21,.94) 0%,rgba(19,19,21,.82) 34%,rgba(19,19,21,.38) 62%,rgba(19,19,21,.22) 80%,rgba(19,19,21,.6) 100%),linear-gradient(180deg,rgba(19,19,21,.35) 0%,transparent 25%,transparent 70%,rgba(19,19,21,.75) 100%)}
 .hero-bgimg .hero-inner{grid-template-columns:minmax(0,1fr) 300px!important;gap:40px!important;align-items:end;min-height:inherit;padding-top:48px!important;padding-bottom:48px!important}
-.hero-bgimg .hero-copy{max-width:720px;align-self:center}
+.hero-bgimg .hero-copy{max-width:780px;align-self:center}
 .hero-bgimg .hero-lead{color:#d6d9de}
 .hero-bgimg .hero-points{border-color:rgba(255,255,255,.22)}
 .hero-bgimg .hero-points a{color:#c9ccd2}
