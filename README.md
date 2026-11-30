@@ -24,17 +24,29 @@ Seções: topo (H1 + 3 pilares + selos; ilustração do CD conectado) · número
 
 O catálogo detalhado de cada família continua nas LPs específicas (LP 3 tags; LPs 2 e 4 equipamentos).
 
-## Conversão (shortcode do plugin)
+## Padrão B2 (igual nas 5 LPs da Smartx)
 
-Na seção `#cotacao` há o `<div id="shortcode-cotacao">`. Cole ali o shortcode do plugin (ou o HTML que ele gera).
-Enquanto o div estiver vazio, aparece um **bloco provisório** que abre um e-mail para `smartx@smartx.com.br` já com os 6 dados (processo, o que identificar, material, pontos de leitura, sistema, segmento), a solução clicada e as UTMs/gclid. Para trocar o e-mail, edite `CONFIG.fallbackEmail`.
+- **Header** no modelo da Safemine: barra branca fixa, filete âmbar→grafite no topo, logo preto, frase central com selo (some abaixo de 1024px) e CTA retangular "Solicite sua cotação" ("Cotação" no celular). Sombra só depois de rolar. Sem menu.
+- **Largura do conteúdo**: 1320px, com margens de 24px no celular e 40px no desktop (`--page` e `--gutter` no fim do CSS). Header, seções e rodapé usam a mesma largura.
+- **Rodapé** em uma linha: © ano automático · endereço · política de privacidade · "Desenvolvido por B2 Marketing Industrial".
 
-## Configuração (bloco `CONFIG` no fim do `index.html`)
+## Conversão (2 shortcodes + CTAs do plugin)
+
+- **Chat**: coluna de 300px no hero, `<div id="shortcode-chat">[atendimento_chat id="default"]</div>`.
+- **Formulário**: seção de cotação, `<div id="shortcode-cotacao">[atendimento_form id="default-form"]</div>`.
+- Os dois espaços não têm caixa, título nem placeholder: só o shortcode, que o WordPress renderiza ao publicar.
+- Todo CTA de conversão é `<button type="button" class="btn-slave-whats">`: o plugin de atendimento captura o clique.
+- Sem WhatsApp (decisão do cliente) e sem barra fixa de CTA no celular.
+
+## Rastreamento (`data-cta`, para configurar no GTM/GA4)
+
+`header-cta` · `hero-primary` · `hero-secondary` · `hero-pilar-tags` · `hero-pilar-equipamentos` · `hero-pilar-sistema` (links para os pilares) · `linhas-tags` · `linhas-equipamentos` · `linhas-sistema` · `especificacoes-cta` · `processo-cta` · `faixa-cta`
+
+## Configuração (bloco `CONFIG` no `<script>` final)
 
 - `gtmId`: ID do Google Tag Manager. Vazio = não carrega.
 - `privacyUrl`: política de privacidade (já com a do site).
-- `campanha` / `grupo`: nomes **provisórios** da campanha única (vão no e-mail provisório). Ajuste quando a campanha for criada.
-- Eventos no `dataLayer`: `cta_click` (com `cta_local` e `produto`) e `faq_open`. UTMs, `gclid` e `keyword` ficam guardados por 90 dias.
+- Eventos no `dataLayer`: `cta_click` (com `cta_local` = `data-cta` e `produto`) e `faq_open`.
 
 ## Cores
 
@@ -55,7 +67,7 @@ Tokens **provisórios** (grafite + âmbar do "X" do logo) no `:root`, iguais aos
 ## Pendências
 
 - **Caminho da URL final** (`/solucoes-rfid` é sugestão) e domínio `lp.smartx.com.br` apontado para a Vercel.
-- Shortcode do plugin e GTM.
+- ID do GTM. Conferir no WordPress os shortcodes do chat e do formulário (hoje com os ids padrão `default` e `default-form`).
 - Hex oficiais de cor.
 - **Confirmar com a Smartx:** as combinações da tabela "o que a solução usa em cada processo" e a linha "Solução" dos cards de aplicação (montadas a partir das LPs 1 a 4).
 - **Tags especiais sob medida:** sem foto própria — usa a tag SMTX3612 como ilustração. Trocar quando houver foto de uma tag especial.
