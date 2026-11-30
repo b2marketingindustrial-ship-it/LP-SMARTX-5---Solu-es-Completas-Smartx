@@ -770,6 +770,35 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 @keyframes hubGlow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
 @media (max-width:980px){.hero-bgimg{min-height:0!important}}
 @media (prefers-reduced-motion:reduce){.hub-glow{animation:none;opacity:.8}}
+/* ===== Como funciona: linha do tempo horizontal + faixa de dados ===== */
+.pflow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);margin:0;padding:0;list-style:none}
+.pflow::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:2px;background:linear-gradient(90deg,var(--amber-500),rgba(245,164,12,.25))}
+.pflow li{position:relative}
+.pflow-n{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;margin-bottom:20px;border-radius:50%;background:#16181d;color:var(--amber-500);font-size:15px;font-weight:800;letter-spacing:.02em;box-shadow:0 0 0 6px #fff}
+.pflow h3{margin:0 0 6px;font-size:19px;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.pflow p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.brief{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:clamp(40px,4.4vw,60px);padding:clamp(22px,2.4vw,32px) clamp(22px,2.6vw,36px);border-radius:var(--r-lg);background:#16181d;box-shadow:0 18px 40px rgba(14,16,19,.16)}
+.brief h3{margin:0 0 14px;font-size:17px;line-height:1.3;color:#fff}
+.brief-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.brief-tags li{padding:6px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.05);font-size:13.5px;font-weight:600;color:#d6d9de}
+.brief .btn{flex:none}
+@media (max-width:900px){
+  .pflow{grid-template-columns:1fr;gap:0}
+  .pflow::before{left:23px;right:auto;top:24px;bottom:72px;width:2px;height:auto;background:linear-gradient(180deg,var(--amber-500),rgba(245,164,12,.25))}
+  .pflow li{display:grid;grid-template-columns:48px 1fr;column-gap:18px;padding-bottom:24px}
+  .pflow-n{grid-row:span 2;margin-bottom:0}
+  .pflow h3{align-self:end;margin-top:4px}
+  .brief{flex-direction:column;align-items:stretch}
+  .brief .btn{width:100%;justify-content:center}
+}
+/* ===== Pilares do hero em painel de vidro desfocado ===== */
+.hero-pillars{display:inline-flex!important;flex-wrap:nowrap;gap:0!important;padding:14px 22px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 32px rgba(0,0,0,.28)}
+.hero-pillars li+li{border-left-color:rgba(255,255,255,.16)!important}
+@media (max-width:640px){.hero-pillars{display:flex!important;flex-direction:column;gap:14px!important;padding:16px 18px}}
+/* ===== Hero como cartão: cantos arredondados e afastado das laterais ===== */
+main>section.hero{margin:12px 12px 0!important;border-radius:32px!important;clip-path:inset(0 round 32px)}
+.hero-bg{border-radius:inherit}
+@media (max-width:720px){main>section.hero{margin:8px 8px 0!important;border-radius:22px!important;clip-path:inset(0 round 22px)}}
 </style>
 </head>
 <body>
@@ -1151,29 +1180,23 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Como funciona o projeto</span>
-        <h2 id="steps-title">Do código na etiqueta<br> <em>à integração com o seu sistema</em></h2>
-        <p>As quatro etapas de um projeto RFID Smartx.</p>
+        <h2 id="steps-title">Do código na etiqueta <em>à integração com o seu sistema</em></h2>
+        <p>Quatro etapas, conduzidas pela Smartx do início ao fim.</p>
       </div>
-      <div class="steps-grid">
-        <ol class="steps">
-          <li class="step reveal"><span class="n">1</span><div><h3>Código</h3><p>Definimos um identificador único para cada item, caixa, palete ou ativo.</p></div></li>
-          <li class="step reveal d1"><span class="n">2</span><div><h3>Etiqueta</h3><p>Escolhemos a etiqueta para o material e o ambiente, gravamos e aplicamos.</p></div></li>
-          <li class="step reveal d2"><span class="n">3</span><div><h3>Equipamentos</h3><p>Indicamos portais, mesas, pads ou coletores conforme os pontos de leitura.</p></div></li>
-          <li class="step reveal d3"><span class="n">4</span><div><h3>Sistemas</h3><p>Integramos as leituras ao ERP ou WMS para validar cada movimento.</p></div></li>
-        </ol>
-        <aside class="data-card on-dark reveal d1" aria-labelledby="data-title">
-          <h3 id="data-title">Dados que você pode enviar</h3>
-          <p>Com eles a Smartx dimensiona as etiquetas, os equipamentos e a integração do seu projeto.</p>
-          <ul class="data-list">
-            <li><i>1</i><div><b>Processo</b><span>inventário, conferência ou expedição</span></div></li>
-            <li><i>2</i><div><b>O que identificar</b><span>item, caixa, palete ou ativo</span></div></li>
-            <li><i>3</i><div><b>Material</b><span>metal, plástico, papelão, tecido</span></div></li>
-            <li><i>4</i><div><b>Pontos de leitura</b><span>docas, esteiras, estoque</span></div></li>
-            <li><i>5</i><div><b>Sistema</b><span>ERP, WMS ou PDV</span></div></li>
-            <li><i>6</i><div><b>Segmento</b><span>têxtil, logística, varejo, indústria</span></div></li>
+      <ol class="pflow">
+        <li class="reveal"><span class="pflow-n">01</span><h3>Código</h3><p>Um identificador único para cada item, caixa ou ativo.</p></li>
+        <li class="reveal d1"><span class="pflow-n">02</span><h3>Etiqueta</h3><p>A tag certa para o material, gravada e aplicada.</p></li>
+        <li class="reveal d2"><span class="pflow-n">03</span><h3>Equipamentos</h3><p>Portais, mesas ou coletores nos pontos de leitura.</p></li>
+        <li class="reveal d3"><span class="pflow-n">04</span><h3>Integração</h3><p>Cada leitura validada no seu ERP ou WMS.</p></li>
+      </ol>
+      <div class="brief on-dark reveal" aria-labelledby="data-title">
+        <div class="brief-copy">
+          <h3 id="data-title">Para dimensionar seu projeto, conte para a gente:</h3>
+          <ul class="brief-tags">
+            <li>Processo</li><li>O que identificar</li><li>Material</li><li>Pontos de leitura</li><li>Sistema (ERP, WMS ou PDV)</li><li>Segmento</li>
           </ul>
-          <button type="button" class="btn btn-slave-whats" data-cta="processo-cta">Identifique sua solução RFID <svg class="ico"><use href="#i-arrow"/></svg></button>
-        </aside>
+        </div>
+        <button type="button" class="btn btn-slave-whats" data-cta="processo-cta">Identifique sua solução RFID <svg class="ico"><use href="#i-arrow"/></svg></button>
       </div>
     </div>
   </section>
