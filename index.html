@@ -659,6 +659,24 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 .step{grid-template-columns:56px 1fr auto!important;padding:26px 0!important}
 .step .s-ico{grid-column:3;align-self:center;width:48px!important;height:48px!important;padding:12px!important;border-radius:12px!important;background:#fff1d6!important;color:#e08f00!important;margin:0 0 0 16px!important;opacity:1!important}
 @media (max-width:980px){.step{grid-template-columns:44px 1fr auto!important}.step .s-ico{display:none!important}}
+/* Hero Soluções: ilustração maior, cartões abaixo dela; pilares numa linha sem quebras ruins */
+@media (min-width:1281px){.hero-inner{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) 300px!important}}
+.hero-visual{display:flex;flex-direction:column;gap:12px}
+.hero-visual::before{display:none}
+.hero-photo{aspect-ratio:4/3!important;width:100%}
+.hero-photo::after{display:none}
+.hero-visual .read-cards{display:flex;gap:12px}
+.hero-visual .read-card,.hero-visual .read-card.r2{position:static!important;flex:1 1 0;min-width:0;gap:10px!important;padding:12px 14px!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.16)!important;background:rgba(22,24,29,.85)!important;box-shadow:none!important}
+.read-card .ico{width:26px!important;height:26px!important;flex:none}
+.read-card b{font-size:14px!important;line-height:1.2}
+.read-card span{font-size:12px!important;line-height:1.3}
+.hero-points{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:18px 0!important}
+.hero-points li+li{border-left:1px solid rgba(255,255,255,.2)}
+.hero-points a{padding:0 14px!important;align-items:flex-start!important;gap:10px!important;font-size:13px!important}
+.hero-points li:first-child a{padding-left:0!important}
+.hero-points .ico{width:24px!important;height:24px!important;margin-top:2px}
+.hero-points b{font-size:15px!important;line-height:1.2;margin-bottom:2px}
+@media (max-width:980px){.hero-visual .read-cards{flex-direction:column}.hero-points{grid-template-columns:1fr;gap:12px}.hero-points li+li{border-left:0}.hero-points a{padding:0!important}}
 </style>
 </head>
 <body>
@@ -740,8 +758,7 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
           <img src="assets/hero-solucao-rfid.webp" alt="Ilustração de um centro de distribuição com portais, túneis, esteiras e estoque conectados ao sistema Smartx" width="1376" height="768" fetchpriority="high">
           <span class="pulse" aria-hidden="true"></span><span class="pulse p2" aria-hidden="true"></span>
         </div>
-        <div class="read-card r2" aria-hidden="true"><svg class="ico"><use href="#i-layers"/></svg><div><b>Um só projeto</b><span>Tags, equipamentos e sistema</span></div></div>
-        <div class="read-card" aria-hidden="true"><svg class="ico"><use href="#i-db"/></svg><div><b>Leituras no seu ERP</b><span>Integração com ERP, WMS ou PDV</span></div></div>
+        <div class="read-cards"><div class="read-card r2" aria-hidden="true"><svg class="ico"><use href="#i-layers"/></svg><div><b>Um só projeto</b><span>Tags, equipamentos e sistema</span></div></div><div class="read-card" aria-hidden="true"><svg class="ico"><use href="#i-db"/></svg><div><b>Leituras no seu ERP</b><span>Integração com ERP, WMS ou PDV</span></div></div></div>
       </div>
         <aside class="hero-chat" aria-label="Atendimento">
           <!-- SHORTCODE DO CHAT (plugin de atendimento) -->
