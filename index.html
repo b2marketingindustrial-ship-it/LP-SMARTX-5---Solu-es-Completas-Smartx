@@ -693,27 +693,30 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
 @media (max-width:980px){.hero-bgimg{min-height:0}.hero-bgimg .hero-inner{grid-template-columns:1fr!important;gap:28px!important}.hero-bg img{object-position:55% 50%}.hero-bg::after{background:linear-gradient(180deg,rgba(19,19,21,.9) 0%,rgba(19,19,21,.78) 50%,rgba(19,19,21,.9) 100%)}.hero-bgimg .hero-copy{max-width:none}.hero-points{grid-template-columns:1fr;gap:12px}.hero-points li+li{border-left:0}.hero-points a{padding:0!important}}
 @media (max-width:560px){.hero-bgimg .read-cards{grid-template-columns:1fr}}
 
-/* ===== Seção após o hero: o que entra no projeto + números + clientes ===== */
-.proof{padding:clamp(56px,6vw,88px) 0 clamp(40px,5vw,64px)!important}
-.kit-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(24px,2.6vw,36px)}
-.kit-head h2{margin:0;font-size:clamp(26px,2.6vw,36px);line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
-.kit-seals{display:flex;flex-wrap:wrap;gap:8px 20px}
-.kit-seals li{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--text)}
-.kit-seals .ico{width:16px;height:16px;color:var(--amber-600);stroke-width:2.6}
-.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.kit li{display:flex}
-.kit a{display:flex;flex-direction:column;gap:10px;width:100%;padding:24px 24px 22px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;box-shadow:var(--sh-sm);color:var(--text);transition:border-color .2s,box-shadow .2s,transform .2s}
-.kit a:hover{border-color:var(--amber-500);box-shadow:0 10px 28px rgba(14,16,19,.08);transform:translateY(-2px)}
-.kit-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.kit-top .ico{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--amber-50);color:var(--amber-700);stroke-width:1.7}
-.kit-n{font-size:13px;font-weight:800;letter-spacing:.08em;color:#b4b8bf}
-.kit b{font-size:19px;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
-.kit-desc{font-size:15px;line-height:1.55;color:var(--muted)}
-.kit-more{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:var(--amber-700)}
-.kit-more .ico{width:16px;height:16px;transition:transform .2s}
-.kit a:hover .kit-more .ico{transform:translateX(3px)}
-.proof .stats{margin-top:clamp(40px,4.4vw,64px)!important;padding-top:clamp(32px,3.4vw,48px);border-top:1px solid var(--line)}
-@media (max-width:900px){.kit{grid-template-columns:1fr}.kit-head{align-items:flex-start}}
+/* ===== Pilares no hero (padrão Coair): ícone + duas linhas, divisórias finas ===== */
+.hero-pillars{display:flex;flex-wrap:wrap;gap:16px 0;margin-top:clamp(32px,3vw,44px)}
+.hero-pillars li{display:flex}
+.hero-pillars li+li{margin-left:clamp(18px,1.6vw,24px);padding-left:clamp(18px,1.6vw,24px);border-left:1px solid rgba(255,255,255,.18)}
+.hero-pillars a{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.35;font-weight:500;color:rgba(255,255,255,.78);white-space:nowrap}
+.hero-pillars .ico{width:28px;height:28px;flex:none;color:var(--amber-500);stroke-width:1.6}
+.hero-pillars b{display:block;font-size:15px;font-weight:700;color:#fff;transition:color .2s}
+.hero-pillars a:hover b{color:var(--amber-500)}
+@media (max-width:640px){.hero-pillars{flex-direction:column;gap:14px}.hero-pillars li+li{margin-left:0;padding-left:0;border-left:0}}
+/* ===== CTA junto da descrição no cabeçalho de seção ===== */
+.section-head .head-side{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.section-head .head-side p{margin:0!important}
+@media (min-width:981px){.section-head .head-side{grid-column:2;margin-bottom:6px}}
+@media (max-width:980px){.section-head .head-side{margin-top:14px}}
+/* ===== Segmentos em cartões ===== */
+.seg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.seg-grid li{display:flex;flex-direction:column;gap:8px;padding:22px 22px 24px;border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .2s,transform .2s,background .2s}
+.seg-grid li:hover{border-color:rgba(245,164,12,.55);background:linear-gradient(180deg,rgba(245,164,12,.10),rgba(255,255,255,.02));transform:translateY(-2px)}
+.seg-ico{display:grid;place-items:center;width:44px;height:44px;margin-bottom:8px;border-radius:12px;background:rgba(245,164,12,.12);border:1px solid rgba(245,164,12,.25)}
+.seg-ico .ico{width:22px;height:22px;color:var(--amber-500);stroke-width:1.7}
+.seg-grid b{font-size:17px;line-height:1.25;letter-spacing:-.01em;color:#fff}
+.seg-grid li>span:last-child{font-size:14.5px;line-height:1.5;color:#a7acb5}
+@media (max-width:1080px){.seg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.seg-grid{grid-template-columns:1fr}.seg-grid li{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:14px;padding:16px 18px}.seg-ico{margin-bottom:0;width:40px;height:40px}.seg-grid li>span:last-child{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -783,6 +786,11 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
           <button type="button" class="btn btn-lg btn-slave-whats" data-cta="hero-primary">Solicite sua cotação <svg class="ico"><use href="#i-arrow"/></svg></button>
           <button type="button" class="btn btn-lg btn-ghost btn-slave-whats" data-cta="hero-secondary"><svg class="ico"><use href="#i-search"/></svg>Identifique sua solução RFID</button>
         </div>
+        <ul class="hero-pillars reveal d3" aria-label="Os 3 pilares da solução">
+          <li><a href="#tags" data-cta="hero-pilar-tags" data-produto="Tags RFID"><svg class="ico"><use href="#i-tag"/></svg><span><b>Tags UHF</b>patrimoniais, têxteis e logística</span></a></li>
+          <li><a href="#equipamentos" data-cta="hero-pilar-equipamentos" data-produto="Equipamentos RFID"><svg class="ico"><use href="#i-scan"/></svg><span><b>Equipamentos</b>de fabricação própria</span></a></li>
+          <li><a href="#sistema" data-cta="hero-pilar-sistema" data-produto="Sistema Smartx"><svg class="ico"><use href="#i-db"/></svg><span><b>Sistema Smartx</b>integrado ao ERP e WMS</span></a></li>
+        </ul>
       </div>
         <aside class="hero-chat" aria-label="Atendimento">
           <!-- SHORTCODE DO CHAT (plugin de atendimento) -->
@@ -791,43 +799,14 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
     </div>
   </section>
 
-  <!-- O QUE ENTRA NO PROJETO, NÚMEROS E CLIENTES -->
-  <section class="bgw proof" aria-labelledby="kit-title">
+  <!-- CLIENTES E NÚMEROS -->
+  <section class="bgw proof" aria-label="Clientes e números">
     <div class="deco" aria-hidden="true">
       <span class="d-grid" style="--m:radial-gradient(65% 100% at 50% 0%,#000,transparent 75%)"></span>
       <span class="d-glow" style="--s:560px;--a:.10;left:-200px;top:-220px"></span>
       <span class="d-glow" style="--s:560px;--a:.09;right:-220px;bottom:-280px"></span>
     </div>
     <div class="wrap">
-      <div class="kit-head reveal">
-        <h2 id="kit-title">O que entra no seu projeto RFID</h2>
-        <ul class="kit-seals" aria-label="Garantias">
-          <li><svg class="ico"><use href="#i-check"/></svg>Um só fornecedor</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Fabricação própria</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Cobertura técnica nacional</li>
-        </ul>
-      </div>
-      <ul class="kit" aria-label="Os 3 pilares da solução">
-        <li class="reveal"><a href="#tags" data-cta="hero-pilar-tags" data-produto="Tags RFID">
-          <span class="kit-top"><svg class="ico"><use href="#i-tag"/></svg><span class="kit-n">01</span></span>
-          <b>Tags UHF</b>
-          <span class="kit-desc">Etiquetas patrimoniais, têxteis e de logística, escolhidas para a superfície e o ambiente.</span>
-          <span class="kit-more">Ver tags <svg class="ico"><use href="#i-arrow"/></svg></span>
-        </a></li>
-        <li class="reveal d1"><a href="#equipamentos" data-cta="hero-pilar-equipamentos" data-produto="Equipamentos RFID">
-          <span class="kit-top"><svg class="ico"><use href="#i-scan"/></svg><span class="kit-n">02</span></span>
-          <b>Equipamentos</b>
-          <span class="kit-desc">Portais, túneis, mesas, leitores e coletores, fixos e móveis, de fabricação própria.</span>
-          <span class="kit-more">Ver equipamentos <svg class="ico"><use href="#i-arrow"/></svg></span>
-        </a></li>
-        <li class="reveal d2"><a href="#sistema" data-cta="hero-pilar-sistema" data-produto="Sistema Smartx">
-          <span class="kit-top"><svg class="ico"><use href="#i-db"/></svg><span class="kit-n">03</span></span>
-          <b>Sistema Smartx</b>
-          <span class="kit-desc">Leva cada leitura ao seu ERP, WMS ou PDV, sem retrabalho de digitação.</span>
-          <span class="kit-more">Ver sistema <svg class="ico"><use href="#i-arrow"/></svg></span>
-        </a></li>
-      </ul>
-
       <div class="stats">
         <div class="stat reveal"><b>2004</b><span>ano em que começamos no RFID</span></div>
         <div class="stat reveal"><b>500+</b><span>clientes atendidos</span></div>
@@ -985,7 +964,7 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
       <div class="section-head reveal">
         <span class="eyebrow">Por processo</span>
         <h2 id="spec-title">O que o sistema RFID usa <em>em cada processo</em></h2>
-        <p>A etiqueta, o equipamento e o módulo do sistema indicados para inventário, conferência, recebimento e expedição.</p>
+        <div class="head-side"><p>A etiqueta, o equipamento e o módulo do sistema indicados para inventário, conferência, recebimento e expedição.</p><button type="button" class="btn btn-slave-whats" data-cta="especificacoes-cta">Solicite sua cotação <svg class="ico"><use href="#i-arrow"/></svg></button></div>
       </div>
       <div class="table-wrap reveal">
         <table class="choose">
@@ -1000,7 +979,6 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
         </table>
       </div>
       <p class="table-note">Cada projeto é dimensionado conforme o processo e o ambiente.</p>
-      <div class="cta-row"><button type="button" class="btn btn-slave-whats" data-cta="especificacoes-cta">Solicite sua cotação <svg class="ico"><use href="#i-arrow"/></svg></button></div>
     </div>
   </section>
 
@@ -1134,15 +1112,15 @@ main>section.bgw{--sec-bg:#fff}main>section.bgs{--sec-bg:#f5f5f3}
         <h2 id="seg-title">RFID para indústria, <em>logística e varejo</em></h2>
         <p>Sistema RFID industrial para confecções, centros de distribuição, lojas e gestão de ativos.</p>
       </div>
-      <ul class="segs reveal">
-        <li><svg class="ico"><use href="#i-shirt"/></svg>Têxtil e calçados</li>
-        <li><svg class="ico"><use href="#i-truck"/></svg>Logística e CDs</li>
-        <li><svg class="ico"><use href="#i-store"/></svg>Varejo e lojas</li>
-        <li><svg class="ico"><use href="#i-factory"/></svg>Indústria de transformação</li>
-        <li><svg class="ico"><use href="#i-laptop"/></svg>Gestão patrimonial</li>
-        <li><svg class="ico"><use href="#i-wash"/></svg>Lavanderia industrial</li>
-        <li><svg class="ico"><use href="#i-chip"/></svg>Eletrônicos</li>
-        <li><svg class="ico"><use href="#i-layers"/></svg>Outras aplicações industriais</li>
+      <ul class="seg-grid">
+        <li class="reveal"><span class="seg-ico"><svg class="ico"><use href="#i-shirt"/></svg></span><b>Têxtil e calçados</b><span>Conferência de peças, inventário de loja e expedição por caixa.</span></li>
+        <li class="reveal d1"><span class="seg-ico"><svg class="ico"><use href="#i-truck"/></svg></span><b>Logística e CDs</b><span>Recebimento, expedição e rastreio de caixas e paletes.</span></li>
+        <li class="reveal d2"><span class="seg-ico"><svg class="ico"><use href="#i-store"/></svg></span><b>Varejo e lojas</b><span>Inventário de loja, reposição e prevenção de perdas.</span></li>
+        <li class="reveal d3"><span class="seg-ico"><svg class="ico"><use href="#i-factory"/></svg></span><b>Indústria de transformação</b><span>Rastreio de peças, ferramentas e etapas da produção.</span></li>
+        <li class="reveal"><span class="seg-ico"><svg class="ico"><use href="#i-laptop"/></svg></span><b>Gestão patrimonial</b><span>Inventário, localização e baixa de bens e ativos.</span></li>
+        <li class="reveal d1"><span class="seg-ico"><svg class="ico"><use href="#i-wash"/></svg></span><b>Lavanderia industrial</b><span>Contagem de peças por lote e controle de ciclos de lavagem.</span></li>
+        <li class="reveal d2"><span class="seg-ico"><svg class="ico"><use href="#i-chip"/></svg></span><b>Eletrônicos</b><span>Rastreio de componentes, lotes e números de série.</span></li>
+        <li class="reveal d3"><span class="seg-ico"><svg class="ico"><use href="#i-layers"/></svg></span><b>Outras aplicações</b><span>Projeto sob medida para o seu processo e o seu ambiente.</span></li>
       </ul>
     </div>
   </section>
