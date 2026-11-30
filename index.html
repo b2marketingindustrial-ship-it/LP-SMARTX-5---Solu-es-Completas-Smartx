@@ -805,20 +805,41 @@ main>section.hero{margin:0!important;border-radius:0 0 40px 40px!important;clip-
 main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 0 0)}
 @media (max-width:720px){main>section.pain{border-radius:24px 24px 0 0;clip-path:inset(0 round 24px 24px 0 0)}}
 /* ===== Do chip ao ERP: vídeo abaixo do texto ===== */
-.pain-copy{display:flex;flex-direction:column;gap:clamp(24px,2.6vw,36px);min-width:0}
-.pain-copy blockquote{margin:0}
 .yt{position:relative;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:#0e1013;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
 .yt-play{all:unset;position:absolute;inset:0;display:block;cursor:pointer}
 .yt-play img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease,filter .3s}
-.yt-btn{position:absolute;left:clamp(16px,1.8vw,24px);bottom:clamp(14px,1.6vw,22px);z-index:1;display:grid;place-items:center;width:clamp(52px,4.4vw,60px);aspect-ratio:1;border-radius:50%;background:var(--amber-500);box-shadow:0 0 0 8px rgba(245,164,12,.22),0 12px 28px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
 .yt-btn svg{width:42%;height:42%;margin-left:6%;fill:#0e1013}
 .yt-play:hover img{transform:scale(1.03)}
-.yt-play:hover .yt-btn{transform:scale(1.08);box-shadow:0 0 0 12px rgba(245,164,12,.18),0 14px 32px rgba(0,0,0,.5)}
 .yt-play:focus-visible{outline:3px solid var(--amber-500);outline-offset:-3px;border-radius:inherit}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.pain-copy .yt{margin-bottom:-12px}
-.yt-note{margin:0;font-size:14.5px;line-height:1.5;color:#a7acb5}
-.yt-note b{margin-right:8px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-500)}
+/* ===== Do chip ao ERP: cabeçalho em linha + vídeo em destaque ao lado da cadeia ===== */
+.pain-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,4vw,64px);align-items:end;margin-bottom:clamp(32px,3.6vw,52px)}
+.pain-title{margin:14px 0 0;font-size:clamp(32px,3.5vw,50px);line-height:1.06;font-weight:800;letter-spacing:-.035em;color:#fff}
+.pain-title em{font-style:normal;color:var(--amber-500)}
+.pain-head .lead{display:block;margin:0 0 6px;font-size:17px;line-height:1.6;color:#a7acb5}
+.pain-stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,2.8vw,44px);align-items:stretch}
+.pain-media{position:relative;align-self:center}
+.pain-media::before{content:"";position:absolute;inset:-12% -8%;z-index:-1;background:radial-gradient(50% 50% at 50% 55%,rgba(245,164,12,.28),transparent 70%);filter:blur(10px);pointer-events:none}
+.pain-media .yt{border:1px solid rgba(245,164,12,.35);border-radius:24px;box-shadow:0 40px 80px -36px rgba(0,0,0,.85),0 0 0 6px rgba(255,255,255,.03)}
+.yt-tag{position:absolute;left:16px;top:16px;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(14,16,19,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12.5px;font-weight:700;color:#fff}
+.yt-tag svg{width:12px;height:12px;fill:var(--amber-500)}
+.yt-btn{position:absolute;left:clamp(18px,2vw,28px);bottom:clamp(18px,2vw,28px);z-index:1;display:grid;place-items:center;width:clamp(64px,5.4vw,80px);aspect-ratio:1;border-radius:50%;background:var(--amber-500);box-shadow:0 16px 36px rgba(0,0,0,.45);transition:transform .25s}
+.yt-btn::before,.yt-btn::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(245,164,12,.8);animation:ytRing 2.4s ease-out infinite}
+.yt-btn::after{animation-delay:1.2s}
+@keyframes ytRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.yt-btn svg{width:40%;height:40%;margin-left:6%;fill:#0e1013}
+.yt-play:hover .yt-btn{transform:scale(1.08)}
+.pain-flow{display:flex!important;flex-direction:column;justify-content:space-between;gap:12px!important;margin:0}
+.pain-flow li{flex:1;padding:14px 18px!important}
+.pain-flow li:not(:last-child)::after{height:12px!important}
+@media (max-width:980px){
+  .pain-head{grid-template-columns:1fr;align-items:start}
+  .pain-stage{grid-template-columns:1fr}
+  .pain-flow li{flex:none}
+}
+.yt-tag-x{margin-left:-8px;white-space:pre}
+@media (max-width:560px){.yt-tag-x{display:none}.yt-tag{left:12px;top:12px}}
+@media (prefers-reduced-motion:reduce){.yt-btn::before,.yt-btn::after{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -1119,28 +1140,32 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
       <span class="d-glow" style="--s:520px;--a:.10;right:-160px;bottom:-220px"></span>
       <svg class="d-svg d-tag ink" viewBox="0 0 240 100" style="width:250px;left:36%;bottom:-34px;transform:rotate(7deg);--a:.08"><use href="#d-tag"/></svg>
     </div>
-    <div class="wrap pain-grid">
-      <div class="pain-copy">
-      <blockquote class="reveal">
-        <span class="eyebrow">Um só fornecedor</span>
-        <p id="pain-title">Do chip ao ERP,<br> <em>um só fornecedor.</em></p>
-        <span class="lead">A Smartx define o código, escolhe e grava a etiqueta, instala os pontos de leitura e integra as leituras ao seu sistema de gestão.</span>
-      </blockquote>
-      <!-- Vídeo: capa local; o player do YouTube só carrega no clique -->
-      <div class="yt reveal d1" data-yt="QtdIoGKVaWU">
-        <button type="button" class="yt-play" aria-label="Assistir ao vídeo: Como funciona RFID, conheça a solução completa">
-          <img src="assets/video-solucao-rfid.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-          <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
-        </button>
+    <div class="wrap">
+      <div class="pain-head reveal">
+        <div>
+          <span class="eyebrow">Um só fornecedor</span>
+          <p id="pain-title" class="pain-title">Do chip ao ERP,<br> <em>um só fornecedor.</em></p>
+        </div>
+        <p class="lead">A Smartx define o código, escolhe e grava a etiqueta, instala os pontos de leitura e integra as leituras ao seu sistema de gestão. Veja no vídeo como tudo se conecta.</p>
       </div>
-      <p class="yt-note reveal d1"><b>Veja em ação</b> Como funciona a solução RFID completa da Smartx, em vídeo.</p>
+      <div class="pain-stage">
+        <div class="pain-media reveal">
+          <!-- Vídeo: capa local; o player do YouTube só carrega no clique -->
+          <div class="yt" data-yt="QtdIoGKVaWU">
+            <button type="button" class="yt-play" aria-label="Assistir ao vídeo: Como funciona RFID, conheça a solução completa">
+              <img src="assets/video-solucao-rfid.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="yt-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>Vídeo<span class="yt-tag-x"> · Como funciona a solução completa</span></span>
+              <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            </button>
+          </div>
+        </div>
+        <ol class="flow pain-flow" aria-label="Caminho de uma leitura RFID">
+          <li class="reveal"><span class="n"><svg class="ico"><use href="#i-tag"/></svg></span><div><b><small>Tag</small>Etiqueta UHF</b><span>Identifica o item, a caixa, o palete ou o ativo.</span></div></li>
+          <li class="reveal d1"><span class="n"><svg class="ico"><use href="#i-scan"/></svg></span><div><b><small>Equipamento</small>Ponto de leitura</b><span>Portal, túnel, mesa, pad ou coletor captura as leituras.</span></div></li>
+          <li class="reveal d2"><span class="n"><svg class="ico"><use href="#i-layers"/></svg></span><div><b><small>Sistema</small>Sistema Smartx</b><span>X-Bridge, X-View e X-GRID organizam cada leitura.</span></div></li>
+          <li class="reveal d3"><span class="n"><svg class="ico"><use href="#i-db"/></svg></span><div><b><small>Integração</small>Seu ERP, WMS ou PDV</b><span>Recebe as leituras para validar cada movimento.</span></div></li>
+        </ol>
       </div>
-      <ol class="flow" aria-label="Caminho de uma leitura RFID">
-        <li class="reveal"><span class="n"><svg class="ico"><use href="#i-tag"/></svg></span><div><b><small>Tag</small>Etiqueta UHF</b><span>Identifica o item, a caixa, o palete ou o ativo.</span></div></li>
-        <li class="reveal d1"><span class="n"><svg class="ico"><use href="#i-scan"/></svg></span><div><b><small>Equipamento</small>Ponto de leitura</b><span>Portal, túnel, mesa, pad ou coletor captura as leituras.</span></div></li>
-        <li class="reveal d2"><span class="n"><svg class="ico"><use href="#i-layers"/></svg></span><div><b><small>Sistema</small>Sistema Smartx</b><span>X-Bridge, X-View e X-GRID organizam cada leitura.</span></div></li>
-        <li class="reveal d3"><span class="n"><svg class="ico"><use href="#i-db"/></svg></span><div><b><small>Integração</small>Seu ERP, WMS ou PDV</b><span>Recebe as leituras para validar cada movimento.</span></div></li>
-      </ol>
     </div>
   </section>
 
