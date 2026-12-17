@@ -8,11 +8,19 @@ URL final proposta: `https://lp.smartx.com.br/solucoes-rfid` (**caminho a confir
 
 ## Estrutura
 
-`index.html`: página única e autocontida (HTML, CSS e JS inline). Única dependência externa: Google Fonts (Plus Jakarta Sans). Sem menu de navegação, sem botão de WhatsApp e sem formulário próprio. Mesmo design system das LPs 2 e 4.
+`index.html`: página única e autocontida (HTML, CSS e JS inline). Sem dependência externa: a fonte Plus Jakarta Sans vai em `assets/fonts/`. Sem menu de navegação, sem botão de WhatsApp e sem formulário próprio. Mesmo design system das LPs 2 e 4.
 
 Seções: topo (H1 + 3 pilares + selos; ilustração do CD conectado) · números e logos de clientes (carrossel) · solução por pilar: Tags (4) · Equipamentos (6) · Sistema (3 camadas) · tabela "o que a solução usa em cada processo" (5) · frase de autoridade + caminho da leitura do chip ao ERP · aplicações (4, com foto) · etapas do atendimento (4) + dados que o cliente pode enviar (6) · segmentos (8) · diferenciais (5) · perguntas frequentes (7, centralizadas, com FAQPage no JSON-LD) · faixa de CTA · cotação.
 
 Âncoras dos pilares: `#tags`, `#equipamentos`, `#sistema` (os 3 pontos do topo levam até elas).
+
+
+## Desempenho (17/12/2026)
+
+- Fonte **Plus Jakarta Sans** servida com a página (`assets/fonts/`, variável 400–800, latin e latin-ext; licença OFL), com `preload` e `@font-face` no início do `<style>`. Antes vinha do Google Fonts e bloqueava a renderização (~0,8 s).
+- O topo não usa mais a animação de entrada: o H1 é o LCP e só aparecia depois do JavaScript. No Lighthouse mobile local (LP 3), FCP foi de 3,0 s para 1,3 s e LCP de 3,1 s para 2,0 s.
+- Logo do header em `logo-smartx-preto-400.webp` (400×64); o original de 744px segue no JSON-LD.
+- No WordPress (`lps.187-127-0-159.sslip.io`) o desempenho fica no vermelho por causa do servidor e dos plugins, não da página: Apache sem gzip/brotli e em HTTP/1.1, jQuery e `b2-suite/chat.js` no `<head>` sem `defer`, e GTM + 2 gtag + pixel da Meta carregados de imediato.
 
 ## Oferta (13 itens em 3 pilares)
 
