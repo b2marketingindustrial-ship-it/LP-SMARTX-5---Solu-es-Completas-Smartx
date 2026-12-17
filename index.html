@@ -68,7 +68,7 @@
         {"@type": "Question", "name": "Funciona sem internet?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Conferência e inventário podem rodar off-line e enviar o resultado quando a conexão voltar."}},
         {"@type": "Question", "name": "Qual etiqueta eu preciso?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da superfície, da vida útil e do ambiente. A Smartx tem etiquetas patrimoniais On e Off Metal, têxteis laváveis, descartáveis e tags especiais, todas UHF passivas."}},
         {"@type": "Question", "name": "O RFID substitui o código de barras?", "acceptedAnswer": {"@type": "Answer", "text": "Não necessariamente. As duas tecnologias podem conviver: o RFID entra onde ler muitos itens de uma vez faz diferença, como inventário e conferência, e o código de barras segue onde já atende bem."}},
-        {"@type": "Question", "name": "Quanto custa um projeto RFID?", "acceptedAnswer": {"@type": "Answer", "text": "Depende dos pontos de leitura, dos equipamentos, das etiquetas e das integrações. Conte a sua aplicação a um especialista Smartx para receber uma proposta."}}
+        {"@type": "Question", "name": "Quanto custa um projeto RFID?", "acceptedAnswer": {"@type": "Answer", "text": "O preço de um projeto RFID depende dos pontos de leitura, dos equipamentos, das etiquetas e das integrações. Conte a sua aplicação a um especialista Smartx para receber uma proposta."}}
       ]
     }
   ]
@@ -884,6 +884,10 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
 .trust-logos .logos-featured{margin:0}
 @media (max-width:980px){.trust-logos .logos-featured{padding:0 16px}}
 @media (max-width:640px){.logos-featured{grid-template-columns:1fr;gap:10px;margin-bottom:12px}.logos-featured li{height:76px}.logos-featured img{height:calc(var(--h) * .72)}}
+/* ===== Rodapé com site e contato (17/12/2026): em uma linha a partir de 1300px; entre 1024 e 1299px quebra centralizado ===== */
+.foot .foot-contact a{white-space:nowrap}
+@media (min-width:1024px){.foot>*{flex:none;white-space:nowrap}}
+@media (min-width:1024px) and (max-width:1299px){.foot{flex-wrap:wrap;justify-content:center!important;column-gap:28px!important;row-gap:8px!important}}
 </style>
 </head>
 <body>
@@ -932,7 +936,7 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
 <header class="site-header" data-header>
   <span class="head-line" aria-hidden="true"></span>
   <div class="head">
-    <a class="head-logo" href="#topo" aria-label="Smartx — início"><img src="assets/logo-smartx-preto.webp" alt="Smartx" width="744" height="119" fetchpriority="low"></a>
+    <a class="head-logo" href="https://www.smartx.com.br/" target="_blank" rel="noopener" aria-label="Site da Smartx (abre em nova aba)"><img src="assets/logo-smartx-preto.webp" alt="Smartx" width="744" height="119" fetchpriority="low"></a>
     <span class="head-tag"><span class="head-seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Solução RFID completa</span>
     <button type="button" class="btn-head btn-slave-whats" data-cta="header-cta"><span class="m">Cotação</span><span class="d">Solicite sua cotação</span></button>
   </div>
@@ -942,12 +946,12 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
   <!-- HERO -->
   <section class="hero hero-bgimg on-dark" aria-labelledby="hero-title">
     <!-- Plano de fundo do hero: a ilustração do centro de distribuição ocupa toda a seção -->
-    <div class="hero-bg" aria-hidden="true">
+    <div class="hero-bg">
       <!-- A cena é posicionada pelo JS para o hub central cair na coluna vazia entre texto e chat -->
       <div class="hero-scene">
-        <img src="assets/hero-solucao-rfid.webp" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
-        <span class="hub-glow"></span>
-        <span class="pulse"></span><span class="pulse p2"></span><span class="pulse p3"></span>
+        <img src="assets/hero-solucao-rfid.webp" alt="Sistema RFID completo Smartx: tags, equipamentos e software" width="1376" height="768" fetchpriority="high" decoding="async">
+        <span class="hub-glow" aria-hidden="true"></span>
+        <span class="pulse" aria-hidden="true"></span><span class="pulse p2" aria-hidden="true"></span><span class="pulse p3" aria-hidden="true"></span>
         <span class="pulse node n1"></span><span class="pulse node n2"></span>
       </div>
     </div>
@@ -961,7 +965,7 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
           <button type="button" class="btn btn-lg btn-ghost btn-slave-whats" data-cta="hero-secondary"><svg class="ico"><use href="#i-search"/></svg>Identifique sua solução RFID</button>
         </div>
         <ul class="hero-pillars reveal d3" aria-label="Os 3 pilares da solução">
-          <li><a href="#tags" data-cta="hero-pilar-tags" data-produto="Tags RFID"><svg class="ico"><use href="#i-tag"/></svg><span><b>Tags UHF</b>patrimoniais, têxteis e logística</span></a></li>
+          <li><a href="#tags" data-cta="hero-pilar-tags" data-produto="Tags RFID"><svg class="ico"><use href="#i-tag"/></svg><span><b>Tags UHF</b>patrimoniais, têxteis e etiquetas RFID para logística</span></a></li>
           <li><a href="#equipamentos" data-cta="hero-pilar-equipamentos" data-produto="Equipamentos RFID"><svg class="ico"><use href="#i-scan"/></svg><span><b>Equipamentos</b>de fabricação própria</span></a></li>
           <li><a href="#sistema" data-cta="hero-pilar-sistema" data-produto="Sistema Smartx"><svg class="ico"><use href="#i-db"/></svg><span><b>Sistema Smartx</b>integrado ao ERP, WMS ou PDV</span></a></li>
         </ul>
@@ -1195,7 +1199,7 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
           <!-- Vídeo: capa local; o player do YouTube só carrega no clique -->
           <div class="yt" data-yt="QtdIoGKVaWU">
             <button type="button" class="yt-play" aria-label="Assistir ao vídeo: Como funciona RFID, conheça a solução completa">
-              <img src="assets/video-solucao-rfid.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+              <img src="assets/video-solucao-rfid.webp" alt="Vídeo da solução RFID Smartx" width="1280" height="720" loading="lazy" decoding="async">
               <span class="yt-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>Vídeo<span class="yt-tag-x"> · Como funciona a solução completa</span></span>
               <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
             </button>
@@ -1223,7 +1227,7 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
       <div class="section-head reveal">
         <span class="eyebrow">Como funciona o projeto</span>
         <h2 id="steps-title">Do código na etiqueta<br> <em>à integração com o seu ERP</em></h2>
-        <div class="head-side"><p>Um único projeto, conduzido pela Smartx do levantamento à operação. Cada etapa é dimensionada para o seu processo e o seu ambiente, com suporte técnico em todo o Brasil.</p><button type="button" class="btn btn-slave-whats" data-cta="processo-cta">Identifique sua solução RFID <svg class="ico"><use href="#i-arrow"/></svg></button></div>
+        <div class="head-side"><p>Como funciona a implantação RFID: um único projeto, conduzido pela Smartx do levantamento à operação. Cada etapa é dimensionada para o seu processo e o seu ambiente, com suporte técnico em todo o Brasil.</p><button type="button" class="btn btn-slave-whats" data-cta="processo-cta">Identifique sua solução RFID <svg class="ico"><use href="#i-arrow"/></svg></button></div>
       </div>
       <ol class="pflow">
         <li class="reveal"><span class="pflow-n">01</span><h3>Código</h3><p>Um identificador único para cada item, caixa ou ativo.</p></li>
@@ -1244,7 +1248,7 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Segmentos</span>
-        <h2 id="seg-title">RFID para indústria, <em>logística e varejo</em></h2>
+        <h2 id="seg-title">Soluções RFID para indústria, <em>logística e varejo</em></h2>
         <p>Sistema RFID industrial para confecções, centros de distribuição, lojas e gestão de ativos.</p>
       </div>
       <div class="seg-carousel reveal" role="region" aria-roledescription="carrossel" aria-label="Segmentos atendidos">
@@ -1379,7 +1383,7 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
         <details class="reveal d2"><summary>Funciona sem internet?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Sim. Conferência e inventário podem rodar off-line e enviar o resultado quando a conexão voltar.</p></details>
         <details class="reveal"><summary>Qual etiqueta eu preciso?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Depende da superfície, da vida útil e do ambiente. A Smartx tem etiquetas patrimoniais On e Off Metal, têxteis laváveis, descartáveis e tags especiais, todas UHF passivas.</p></details>
         <details class="reveal d1"><summary>O RFID substitui o código de barras?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Não necessariamente. As duas tecnologias podem conviver: o RFID entra onde ler muitos itens de uma vez faz diferença, como inventário e conferência, e o código de barras segue onde já atende bem.</p></details>
-        <details class="reveal d2"><summary>Quanto custa um projeto RFID?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Depende dos pontos de leitura, dos equipamentos, das etiquetas e das integrações. Conte a sua aplicação a um especialista Smartx para receber uma proposta.</p></details>
+        <details class="reveal d2"><summary>Quanto custa um projeto RFID?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">O preço de um projeto RFID depende dos pontos de leitura, dos equipamentos, das etiquetas e das integrações. Conte a sua aplicação a um especialista Smartx para receber uma proposta.</p></details>
       </div>
       <div class="faq-more reveal">
         <p>Ainda tem dúvidas sobre o seu caso?</p>
@@ -1414,8 +1418,9 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
 
 <footer class="site-footer">
   <div class="foot">
-    <p>© <span id="ano">2026</span> Smartx. Todos os direitos reservados.</p>
+    <p>© <span id="ano">2026</span> Smartx · <a href="https://www.smartx.com.br/" target="_blank" rel="noopener">smartx.com.br</a></p>
     <address><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>R. Gastão da Cunha, 49 - Vila Paulista, São Paulo - SP, <span class="nw">04361-090</span></span></address>
+    <p class="foot-contact"><a href="tel:+551150348111">(11) 5034-8111</a> · <a href="mailto:smartx@smartx.com.br">smartx@smartx.com.br</a></p>
     <p><a href="https://www.smartx.com.br/politica-de-privacidade" data-privacy target="_blank" rel="noopener noreferrer">Política de privacidade</a></p>
     <p>Desenvolvido por <a href="https://b2marketingindustrial.com.br" target="_blank" rel="noopener noreferrer">B2 Marketing Industrial</a></p>
   </div>
