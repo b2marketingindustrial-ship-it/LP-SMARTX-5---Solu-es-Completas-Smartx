@@ -10,7 +10,7 @@ URL final proposta: `https://lp.smartx.com.br/solucoes-rfid` (**caminho a confir
 
 `index.html`: página única e autocontida (HTML, CSS e JS inline). Única dependência externa: Google Fonts (Plus Jakarta Sans). Sem menu de navegação, sem botão de WhatsApp e sem formulário próprio. Mesmo design system das LPs 2 e 4.
 
-Seções: topo (H1 + 3 pilares + selos; ilustração do CD conectado) · números e logos de clientes (carrossel) · solução por pilar: Tags (4) · Equipamentos (6) · Sistema (3 camadas) · tabela "o que a solução usa em cada processo" (5) · frase de autoridade + caminho da leitura do chip ao ERP · aplicações (4, com foto) · etapas do atendimento (4) + dados que o cliente pode enviar (6) · segmentos (8) · diferenciais (5) · perguntas frequentes (6, centralizadas, com FAQPage no JSON-LD) · faixa de CTA · cotação.
+Seções: topo (H1 + 3 pilares + selos; ilustração do CD conectado) · números e logos de clientes (carrossel) · solução por pilar: Tags (4) · Equipamentos (6) · Sistema (3 camadas) · tabela "o que a solução usa em cada processo" (5) · frase de autoridade + caminho da leitura do chip ao ERP · aplicações (4, com foto) · etapas do atendimento (4) + dados que o cliente pode enviar (6) · segmentos (8) · diferenciais (5) · perguntas frequentes (7, centralizadas, com FAQPage no JSON-LD) · faixa de CTA · cotação.
 
 Âncoras dos pilares: `#tags`, `#equipamentos`, `#sistema` (os 3 pontos do topo levam até elas).
 
@@ -23,6 +23,12 @@ Seções: topo (H1 + 3 pilares + selos; ilustração do CD conectado) · número
 | Sistema | X-Bridge · X-View · X-GRID | `assets/sistema/sistema-smartx-camadas.webp` (imagem "softwares-X" do site) + ícones |
 
 O catálogo detalhado de cada família continua nas LPs específicas (LP 3 tags; LPs 2 e 4 equipamentos).
+
+
+## Clientes em destaque e FAQ (revisão de 17/12/2026, LPs 2, 3, 4 e 5)
+
+- **Riachuelo, Renner e Havan** ficam numa fileira fixa de 3 cartões maiores (`.logos-featured`), logo abaixo de "Empresas que confiam na Smartx" e no topo da coluna de logos, à direita dos números; as duas fileiras de carrossel seguem com os demais logos. A altura de cada logo é ajustada por `--h` no próprio `<img>` para os três terem o mesmo peso visual. No celular, os 3 cartões ficam um embaixo do outro. CSS no bloco "Clientes em destaque" no fim do `<style>`.
+- **"O que é RFID?"** é a primeira pergunta do FAQ, também no FAQPage do JSON-LD.
 
 ## Padrão B2 (igual nas 5 LPs da Smartx)
 
@@ -73,7 +79,7 @@ Tokens **provisórios** (grafite + âmbar do "X" do logo) no `:root`, iguais aos
 | `equipamentos/*.webp` | pilar Equipamentos | site (V Portal, Túnel, Mesa Selfpicking) e LP 4 (X Pad, coletor, Read Car, Pallet Reader) |
 | `sistema/sistema-smartx-camadas.webp` | pilar Sistema | site (`softwares-X.png`) |
 | `aplicacoes/*.webp` (800×600) | cards de aplicação | site (páginas de solução e segmento) |
-| `clientes/*.webp` | carrossel (20 logos) | LP 4 |
+| `clientes/*.webp` | 3 em destaque + 2 fileiras de carrossel (17 logos) | LP 4 |
 | `og-solucoes-rfid.jpg` (1200×630) | compartilhamento | recorte do topo + faixa âmbar |
 
 ## Pendências

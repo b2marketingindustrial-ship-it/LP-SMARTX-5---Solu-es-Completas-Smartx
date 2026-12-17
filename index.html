@@ -62,6 +62,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {"@type": "Question", "name": "O que é RFID?", "acceptedAnswer": {"@type": "Answer", "text": "RFID (identificação por radiofrequência) é uma tecnologia que identifica itens por ondas de rádio. Cada item recebe uma etiqueta com chip e antena, que guarda um código único. O leitor capta esses códigos sem contato e sem precisar ver a etiqueta, vários de uma vez."}},
         {"@type": "Question", "name": "Posso começar por uma etapa só?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O sistema Smartx é modular: você pode começar pelo inventário ou pela expedição e ampliar para outros processos depois, aproveitando as mesmas etiquetas e equipamentos."}},
         {"@type": "Question", "name": "O sistema integra com o meu ERP?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O X-GRID envia as leituras ao ERP, WMS ou PDV que a sua empresa já usa, para validar cada entrada, saída e inventário."}},
         {"@type": "Question", "name": "Funciona sem internet?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Conferência e inventário podem rodar off-line e enviar o resultado quando a conexão voltar."}},
@@ -876,6 +877,13 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
 #faq .faq-list{max-width:860px!important;margin-left:auto!important;margin-right:auto!important}
 .faq-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;margin-top:clamp(32px,3.4vw,44px);text-align:center}
 .faq-more p{margin:0;font-size:16px;font-weight:600;color:var(--ink)}
+/* ===== Clientes em destaque: Riachuelo, Renner e Havan em cartões maiores, antes do carrossel ===== */
+.logos-featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 16px;padding:0;list-style:none}
+.logos-featured li{display:grid;place-items:center;height:128px;padding:0 18px;border:1px solid #e6e7ea;border-radius:16px;background:#fff;box-shadow:0 18px 34px -26px rgba(14,16,19,.32)}
+.logos-featured img{display:block;width:auto;height:var(--h);max-width:100%;object-fit:contain}
+.trust-logos .logos-featured{margin:0}
+@media (max-width:980px){.trust-logos .logos-featured{padding:0 16px}}
+@media (max-width:640px){.logos-featured{grid-template-columns:1fr;gap:10px;margin-bottom:12px}.logos-featured li{height:76px}.logos-featured img{height:calc(var(--h) * .72)}}
 </style>
 </head>
 <body>
@@ -986,19 +994,11 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
           </dl>
         </div>
         <div class="trust-logos reveal d1">
-          <div class="marquee" aria-label="Logos de clientes">
-            <div class="marquee-track">
-              <ul>
-                <li><img src="assets/clientes/renner.webp" alt="Renner" width="360" height="66" loading="lazy"></li>
-                <li><img src="assets/clientes/riachuelo.webp" alt="Riachuelo" width="360" height="44" loading="lazy"></li>
-                <li><img src="assets/clientes/havan.webp" alt="Havan" width="209" height="120" loading="lazy"></li>
-                <li><img src="assets/clientes/mercedes-benz.webp" alt="Mercedes-Benz" width="360" height="92" loading="lazy"></li>
-                <li><img src="assets/clientes/embraer.webp" alt="Embraer" width="360" height="61" loading="lazy"></li>
-                <li><img src="assets/clientes/samsung.webp" alt="Samsung" width="360" height="119" loading="lazy"></li>
-                <li><img src="assets/clientes/id-logistics.webp" alt="ID Logistics" width="180" height="120" loading="lazy"></li>
-              </ul>
-            </div>
-          </div>
+          <ul class="logos-featured" aria-label="Clientes em destaque">
+            <li><img src="assets/clientes/riachuelo.webp" alt="Riachuelo" width="360" height="44" loading="lazy" style="--h:30px"></li>
+            <li><img src="assets/clientes/renner.webp" alt="Renner" width="360" height="66" loading="lazy" style="--h:44px"></li>
+            <li><img src="assets/clientes/havan.webp" alt="Havan" width="209" height="120" loading="lazy" style="--h:88px"></li>
+          </ul>
           <div class="marquee rev" aria-label="Logos de clientes">
             <div class="marquee-track">
               <ul>
@@ -1009,6 +1009,8 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
                 <li><img src="assets/clientes/latam.webp" alt="LATAM" width="360" height="110" loading="lazy"></li>
                 <li><img src="assets/clientes/nike.webp" alt="Nike" width="230" height="120" loading="lazy"></li>
                 <li><img src="assets/clientes/new-balance.webp" alt="New Balance" width="219" height="120" loading="lazy"></li>
+                <li><img src="assets/clientes/mercedes-benz.webp" alt="Mercedes-Benz" width="360" height="92" loading="lazy"></li>
+                <li><img src="assets/clientes/embraer.webp" alt="Embraer" width="360" height="61" loading="lazy"></li>
               </ul>
             </div>
           </div>
@@ -1021,6 +1023,8 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
                 <li><img src="assets/clientes/continental.webp" alt="Continental" width="360" height="66" loading="lazy"></li>
                 <li><img src="assets/clientes/jbs.webp" alt="JBS" width="303" height="120" loading="lazy"></li>
                 <li><img src="assets/clientes/swift.webp" alt="Swift" width="360" height="85" loading="lazy"></li>
+                <li><img src="assets/clientes/samsung.webp" alt="Samsung" width="360" height="119" loading="lazy"></li>
+                <li><img src="assets/clientes/id-logistics.webp" alt="ID Logistics" width="180" height="120" loading="lazy"></li>
               </ul>
             </div>
           </div>
@@ -1369,6 +1373,7 @@ main>section.pain{border-radius:40px 40px 0 0;clip-path:inset(0 round 40px 40px 
         <p>As respostas para as perguntas mais comuns antes de começar um projeto.</p>
       </div>
       <div class="faq-list">
+        <details class="reveal"><summary>O que é RFID?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">RFID (identificação por radiofrequência) é uma tecnologia que identifica itens por ondas de rádio. Cada item recebe uma etiqueta com chip e antena, que guarda um código único. O leitor capta esses códigos sem contato e sem precisar ver a etiqueta, vários de uma vez.</p></details>
         <details class="reveal"><summary>Posso começar por uma etapa só?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Sim. O sistema Smartx é modular: você pode começar pelo inventário ou pela expedição e ampliar para outros processos depois, aproveitando as mesmas etiquetas e equipamentos.</p></details>
         <details class="reveal d1"><summary>O sistema integra com o meu ERP?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Sim. O X-GRID envia as leituras ao ERP, WMS ou PDV que a sua empresa já usa, para validar cada entrada, saída e inventário.</p></details>
         <details class="reveal d2"><summary>Funciona sem internet?<svg class="ico"><use href="#i-plus"/></svg></summary><p class="ans">Sim. Conferência e inventário podem rodar off-line e enviar o resultado quando a conexão voltar.</p></details>
